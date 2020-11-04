@@ -1,1 +1,1 @@
-Welcome to the ajvijs wiki!
+AjviJS
