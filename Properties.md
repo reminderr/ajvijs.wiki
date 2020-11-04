@@ -1,4 +1,4 @@
-	<h2>Properties</h2>
+
 		<div><br>Note: We use Bootstrap integration for examples.</div><br>
 		<div><b>Table attributes</b></div><br>
 		<pre><code class="html">  &lt;table class="table table-condensed table-striped" store="myStore" targetstore="nyTargetStore" autoload linenumber&gt;
