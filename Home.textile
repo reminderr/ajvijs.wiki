@@ -81,13 +81,13 @@ module.exports = {
 		</code></pre>
 		<div><br>src/hellocmp.js</div>
 		<pre><code class="javascript">
-	// Required import for component class extension.
-	import {elements} from 'ajvijs/abstract.js'
-	// Optional template import. Note there are no brackets when importing markup templates.
-	// Note that for template imports we need the raw-loader in Webpack enviorment
-	import hellotpl from './../tpl/hellotpl.html'
-	// For template imports outside Webpack enviorment file extension must be .js
-	import hellotpl from './../tpl/hellotpl.js'
+// Required import for component class extension.
+import {elements} from 'ajvijs/abstract.js'
+// Optional template import. Note there are no brackets when importing markup templates.
+// Note that for template imports we need the raw-loader in Webpack enviorment
+import hellotpl from './../tpl/hellotpl.html'
+// For template imports outside Webpack enviorment file extension must be .js
+import hellotpl from './../tpl/hellotpl.js'
 
 	export class hellocmp extends ajvi {
 
@@ -109,7 +109,7 @@ module.exports = {
 		</code></pre>
 		<div><br>src/output.js</div>
 		<pre><code class="javascript">
-	import {hellocmp} from './hellocmp.js'
+import {hellocmp} from './hellocmp.js'
 
 	let myapp = new hellocmp
 
