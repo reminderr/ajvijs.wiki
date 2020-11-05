@@ -66,11 +66,11 @@
 		<pre><code class="html">  <div class="container" store="myStore" targetstore="nyTargetStore" autoload linenumber>
   	<div class="row">
   	  <div class="col-dm-2">Cowboy</div><div class="col-dm-2">Country</div><div class="col-dm-2">Revolver</div>
-	</div>
+	<//div>
   	<div class="row tablebody">
   	  <div class="col-dm-2">{{cowboy}}</div><div class="col-dm-2">{{country}}</div><div class="col-dm-2">{{revolver}}</div>
-	</div>
-  </div>
+	<//div>
+  <//div>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -107,8 +107,8 @@
 		<br><br>
 		<div><br><b>List attributes (available for ordered and unordered lists)</b></div><br>
 		<pre><code class="html">  <ul class="list-group" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" placeholderclasses="list-group-item-primary" autoload>
-  	 <li class="list-group-item">{{cowboy}}</div>
-  </ul>
+  	 <li class="list-group-item">{{cowboy}}<//li>
+  <//ul>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -142,9 +142,9 @@
 		<div><br><b>Form attributes</b></div><br>
 		<pre><code class="html">  <form store="myStore" targetstore="nyTargetStore" autoload>
   	<input type="text" id="cowboy">
- 	<button myStore="save">Save</button>
-  	<button myStore="delete">Delete</button>
-  </form>
+ 	<button myStore="save">Save<//button>
+  	<button myStore="delete">Delete<//button>
+  <//form>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -173,8 +173,8 @@
 		<br><br>
 		<div><br><b>Select attributes</b></div><br>
 		<pre><code class="html">  <select class="custom-select" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" autoload>
-  	 <option>{{cowboy}}</option>
-  </select>
+  	 <option>{{cowboy}}<//option>
+  <//select>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -197,7 +197,7 @@
 		If target store attribute is specified then the <b>onChange</b> event is added to list item in order to load targeted DOM element store.
 		<br><br>
 		<div><br><b>DOM event attribute</b></div>
-		<pre><code class="html">  <button events="click: myClickMethod"></button>
+		<pre><code class="html">  <button events="click: myClickMethod"><//button>
 
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
