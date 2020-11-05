@@ -1,18 +1,18 @@
 	<h2>Properties</h2>
 		<div><br>Note: We use Bootstrap integration for examples.</div><br>
 		<div><b>Table attributes</b></div><br>
-		<pre><code class="html">  &lt;table class="table table-condensed table-striped" store="myStore" targetstore="nyTargetStore" autoload linenumber&gt;
-  	&lt;thead&gt;  
-  	  &lt;tr&gt;
-  	  	&lt;th&gt;Cowboy&lt;/th&gt;&lt;th&gt;Country&lt;/th&gt;&lt;th&gt;Revolver&lt;/th&gt;
-	  &lt;/tr&gt;
-	&lt;/thead&gt;
-  	&lt;tbody&gt;  
-  	  &lt;tr&gt;
-  	  	&lt;td&gt;{{cowboy}}&lt;/td&gt;&lt;td&gt;{{country}}&lt;/td&gt;&lt;td&gt;{{revolver}}&lt;/td&gt;
-	  &lt;/tr&gt;
-	&lt;/tbody&gt;
-  &lt;/table&gt;
+		<pre><code class="html">  <table class="table table-condensed table-striped" store="myStore" targetstore="nyTargetStore" autoload linenumber>
+  	<thead>  
+  	  <tr>
+  	  	<th>Cowboy</th><th>Country</th><th>Revolver</th>
+	  </tr>
+	</thead>
+  	<tbody>  
+  	  <tr>
+  	  	<td>{{cowboy}}</td><td>{{country}}</td><td>{{revolver}}</td>
+	  </tr>
+	</tbody>
+  </table>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -63,14 +63,14 @@
 		The store can be used with or without <b>thead</b>, <b>tbody</b> and <b>tfoot</b> tags, just define <b>storeitem</b> attribute as store row placeholder.
 		<br><br>
 		<div><br><b>DIV layer attributes</b></div><br>
-		<pre><code class="html">  &lt;div class="container" store="myStore" targetstore="nyTargetStore" autoload linenumber&gt;
-  	&lt;div class="row"&gt;
-  	  &lt;div class="col-dm-2"&gt;Cowboy&lt;/div&gt;&lt;div class="col-dm-2"&gt;Country&lt;/div&gt;&lt;div class="col-dm-2"&gt;Revolver&lt;/div&gt;
-	&lt;/div&gt;
-  	&lt;div class="row tablebody"&gt;
-  	  &lt;div class="col-dm-2"&gt;{{cowboy}}&lt;/div&gt;&lt;div class="col-dm-2"&gt;{{country}}&lt;/div&gt;&lt;div class="col-dm-2"&gt;{{revolver}}&lt;/div&gt;
-	&lt;/div&gt;
-  &lt;/div&gt;
+		<pre><code class="html">  <div class="container" store="myStore" targetstore="nyTargetStore" autoload linenumber>
+  	<div class="row">
+  	  <div class="col-dm-2">Cowboy</div><div class="col-dm-2">Country</div><div class="col-dm-2">Revolver</div>
+	</div>
+  	<div class="row tablebody">
+  	  <div class="col-dm-2">{{cowboy}}</div><div class="col-dm-2">{{country}}</div><div class="col-dm-2">{{revolver}}</div>
+	</div>
+  </div>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -106,9 +106,9 @@
 		Div header titles can be used as footer also, just put the titles as last row of container div.
 		<br><br>
 		<div><br><b>List attributes (available for ordered and unordered lists)</b></div><br>
-		<pre><code class="html">  &lt;ul class="list-group" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" placeholderclasses="list-group-item-primary" autoload&gt;
-  	 &lt;li class="list-group-item"&gt;{{cowboy}}&lt;/div&gt;
-  &lt;/ul&gt;
+		<pre><code class="html">  <ul class="list-group" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" placeholderclasses="list-group-item-primary" autoload>
+  	 <li class="list-group-item">{{cowboy}}</div>
+  </ul>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -140,11 +140,11 @@
 		If target store attribute is specified then the <b>onClick</b> event is added to list item in order to load targeted DOM element store.
 		<br><br>		
 		<div><br><b>Form attributes</b></div><br>
-		<pre><code class="html">  &lt;form store="myStore" targetstore="nyTargetStore" autoload&gt;
-  	&lt;input type="text" id="cowboy"&gt;
- 	&lt;button myStore="save"&gt;Save&lt;/button&gt;
-  	&lt;button myStore="delete"&gt;Delete&lt;/button&gt;
-  &lt;/form&gt;
+		<pre><code class="html">  <form store="myStore" targetstore="nyTargetStore" autoload>
+  	<input type="text" id="cowboy">
+ 	<button myStore="save">Save</button>
+  	<button myStore="delete">Delete</button>
+  </form>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -172,9 +172,9 @@
 		NOTE: If the autoload attribute is set to true or the store is targeted by another element then the <b>input type hidden with ID attribute</b><br>is created automatically for item identifier.
 		<br><br>
 		<div><br><b>Select attributes</b></div><br>
-		<pre><code class="html">  &lt;select class="custom-select" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" autoload&gt;
-  	 &lt;option&gt;{{cowboy}}&lt;/option&gt;
-  &lt;/select&gt;
+		<pre><code class="html">  <select class="custom-select" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" autoload>
+  	 <option>{{cowboy}}</option>
+  </select>
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
@@ -197,7 +197,7 @@
 		If target store attribute is specified then the <b>onChange</b> event is added to list item in order to load targeted DOM element store.
 		<br><br>
 		<div><br><b>DOM event attribute</b></div>
-		<pre><code class="html">  &lt;button events="click: myClickMethod"&gt;&lt;/button&gt;
+		<pre><code class="html">  <button events="click: myClickMethod"></button>
 
 		</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
