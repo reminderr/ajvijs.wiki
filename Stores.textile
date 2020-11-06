@@ -72,20 +72,20 @@ Applying store tables, div tables, lists or select fields
 
 This example shows how to apply custom store on table, list and select with autoload and linenumber attributes.
 
- <code><pre>
+<pre> <code>
   <table class="table table-condensed table-striped" store="cowboys" autoload linenumber>
   	<thead>  
   	  <tr>
-  	  	<th>Cowboy</th><th>Country</th><th>Revolver</th>
+  	  	<th>Cowboy<//th><th>Country<//th><th>Revolver<//th>
 	  <//tr>
 	<//thead>
   	<tbody>  
   	  <tr>
-  	  	<td>{{cowboy}}</td><td>{{country}}</td><td>{{revolver}}</td>
+  	  	<td>{{cowboy}}<//td><td>{{country}}<//td><td>{{revolver}}<//td>
 	  <//tr>
 	<//tbody>
   <//table>
- 
+
   <ul class="list-group" store="cowboys" placeholder="Country" placeholderclasses="list-group-item-secondary" autoload>
   	 <li class="list-group-item"">{{cowboy}}<//li>
   <//ul>
@@ -95,7 +95,7 @@ This example shows how to apply custom store on table, list and select with auto
   <//select>
 </code></pre>
 The cowboys store inside control class...
- <code><pre>
+<pre> <code>
 	cowboys(store, element) {
 		store.fill = {
 			url: 'mocks/cowboys.json',
@@ -107,7 +107,7 @@ The cowboys store inside control class...
 	}
 </code></pre>
 or inside a class method.
- <code><pre>
+<pre> <code>
 	myclassmethod() {
 		this.cowboys = (store, element) => {
 			store.fill = {
@@ -126,7 +126,7 @@ Targeting stores in cross control enviorment
 In the scheme above we see that cowboys view has imported various components.
 Now for example we want to update cowboys store and rifle store on form save action, so we define the target store like this:
 
-<code><pre> 
+<pre> <code>
  <form id="cowyboysform" store="cowyboysform" targetstore="cowboys,rifle">
   	<!-- local fields and imported cowboy list -->
   	<!-- ... -->
@@ -139,7 +139,7 @@ For targeting more stores just separate it by comma.
 At this point we need to target store in nested imported components, we target cowboyslist store from rifle control
 because the cowboy list is, for example, relative to rifle brand and hosts the storeName, so we target (in relation with above scheme) this store like:
 
- <code><pre>
+<pre> <code>
   <table id="rifleview" class="table table-striped" store="rifle" targetstore="cowboys.cowboysform.cowboyslist.storeName" autoload>
   	<thead>  
   	  <tr>
@@ -157,14 +157,14 @@ No matter if the components are all imported to one view, like the scheme above 
 because every element with store belongs to its component.
 For accessing the cowboyslist store programmatically from rifle control then we use:
 
- <code><pre>
+<pre> <code>
 	this.cowboys.cowboysform.cowboyslist.getStoreByDOM(this.getId('cowboyslist'))
  
 	this.cowboys.cowboysform.cowboyslist.getStoreByName(storeName)
 	</code></pre>
 To achieve this behavior like in scheme above, we have to register scope in cowboyslist control, cowboysform control and rifle control like:
 
- <code><pre>
+<pre> <code>
 	constructor(scope) {
 		super({
 			template: myComponentTemplate,
@@ -178,7 +178,7 @@ Or if the store is save action then the data parameter is returned from server.
 If the element have target store defined than onclick event is added to element item which pass the clicked row data to storeNameOnTarget method.
 The storeNameOnTarget method has to return true in order to proceed with target store execution.
 
- <code><pre>
+<pre> <code>
 	cowboys(store, element) {
 		// fill data from array object or import
 		store.fillData(myStoreSynchObject)
