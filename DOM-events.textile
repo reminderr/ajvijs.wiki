@@ -72,7 +72,7 @@
 		The current event can be stoped if before event return false, and the after event cn be stopped if the current event returns false.
 		<br><br>tpl/hellotpl.html</div>		
 		<pre><code class="html">
-	&lt;button events="beforeclick: myBeforeClickMethod, click: myClickMethod"&gt;Hello AjviJS&lt;/button&gt;
+	<button events="beforeclick: myBeforeClickMethod, click: myClickMethod">Hello AjviJS</button>
 		</code></pre>
 		<div><br>src/hellocmp.js</div>
 		<pre><code class="javascript">	
@@ -119,8 +119,7 @@
 
 	}
 		</code></pre><br><br>
-		When the event is assigned programmatically to an element object then the parameters passed to the method are the object scope,
-		so you dont have to bind <b>this</b> to the method, the element object caller, the event itself and data as forth parameter in case the event has a predecessor.
+		When the event is assigned programmatically to an element object then the parameters passed to the method are the object scope, so you dont have to bind <b>this</b> to the method, the element object caller, the event itself and data as forth parameter in case the event has a predecessor.
 		<br><br>
 		<pre><code class="javascript">
 	//...
