@@ -4,8 +4,7 @@
 	<div id="cowboys" events="add: componentAdded"></div>
 		</code></pre><br>
 		<div><br>src/cowboys.js</div>
-		<pre><code class="javascript">
-	// Required import for component class extension.
+		<pre><code class="javascript">// Required import for component class extension.
 	import {elements} from 'ajvijs/abstract.js'
 	// Optional template import. Note there are no brackets when importing markup templates.
 	import cowboys from './../tpl/cowboys.html'
@@ -59,8 +58,7 @@
 	</ul>
 		</code></pre>
 		<div><br>src/cowboylist.js</div>
-		<pre><code class="javascript">
-	// Required import for component class extension.
+		<pre><code class="javascript">// Required import for component class extension.
 	import {elements} from 'ajvijs/abstract.js'
 	// Optional template import. Note there are no brackets when importing markup templates.
 	import {cowboylist} from './../tpl/cowboylist.html'
