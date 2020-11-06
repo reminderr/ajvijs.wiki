@@ -6,11 +6,11 @@ We first set the form in the template and then include it and register in our cl
 <br><br>
 tpl/formstore_tpl.js
 <pre><code class="html">
-	&lt;form store="cowboyStore" class="needs-validation" novalidate&gt;
-		&lt;!-- form fields --&gt;
-		&lt;!-- ... --&gt;
-		&lt;button class="btn btn-primary" cowboyStore="save">Submit cowboy&lt;/button&gt;
-	&lt;form&gt;
+	<form store="cowboyStore" class="needs-validation" novalidate>
+		<!-- form fields -->
+		<!-- ... -->
+		<button class="btn btn-primary" cowboyStore="save">Submit cowboy<;/button>
+	<form>
 
 </code></pre>
 <br>The store name that we defined in form store is used as method name in class.<br><br>
@@ -60,95 +60,30 @@ src/formstore.js
 
 </code></pre>
 <br>When we setup the store object into our store method, we define the <b>approved</b> property and set the custom function for form validation or other needs<br>prior the <b>save</b> action is executed.<br>If approved property is not set then the <b>save</b> action proceeds.<br>
-In this case we use Bootstrap validation.<br>When the function returns true the store can process the <b>save</b> action. <br><br>Live example<br><br>
-<div class="row">
-	<div class="col-md-6">
-		<div class="card">
-		  	<div class="card-body">		    
-				<form onsubmit="return false;" store="signUpStore" class="needs-validation" novalidate>
-					  <div class="form-row">
-					    <div class="col-md-6 mb-3">
-					      <label for="validationDefault01">First name</label>
-					      <input type="text" class="form-control" id="firstname" value="John" required>
-					      <div class="invalid-feedback">
-					        Insert first name.
-					      </div>
-					    </div>
-					    <div class="col-md-6 mb-3">
-					      <label for="validationDefault02">Last name</label>
-					      <input type="text" class="form-control" id="lastname" value="Wayne" required>
-					      <div class="invalid-feedback">
-					        Insert last name.
-					      </div>
-					    </div>
-					  </div>
-					  <div class="form-row">
-					    <div class="col-md-6 mb-3">
-					      <label for="validationDefault03">City</label>
-					      <input type="text" class="form-control" id="city" required>
-					      <div class="invalid-feedback">
-					        Insert city.
-					      </div>
-					    </div>
-					    <div class="col-md-3 mb-3">
-					      <label for="validationDefault04">State</label>
-					      <select class="custom-select" id="state" required>
-					        <option selected disabled value="">Choose...</option>
-					        <option>Texas</option>
-					        <option>Arkansas</option>
-					        <option>Iowa</option>
-					      </select>
-					      <div class="invalid-feedback">
-					        Select option.
-					      </div>
-					    </div>
-					    <div class="col-md-3 mb-3">
-					      <label for="validationDefault05">Zip</label>
-					      <input type="text" class="form-control" id="zip" pattern="[0-9]{0,5}" required>
-					      <div class="invalid-feedback">
-					        Please provide a valid zip.
-					      </div>
-					    </div>
-					  </div>
-					  <div class="form-group">
-					    <div class="form-check">
-					      <input class="form-check-input" type="checkbox" id="terms" required>
-					      <label class="form-check-label" for="invalidCheck2">
-					        	Agree to Sheriffs orders
-					      </label>
-					    </div>
-					  </div>
-					  <button class="btn btn-primary" signUpStore="save">Submit cowboy</button>
-				</form>
-		  	</div>
-		</div>
-	</div>
-</div>
-<br>
-Check console to see form submited values.<br><br>
+In this case we use Bootstrap validation.<br>When the function returns true the store can process the <b>save</b> action. <br>
 <div><br><b>Applying store tables, div tables, lists or select fields</b>
 			<br><br>This example shows how to apply custom store on table, list and select with <b>autoload</b> and <b>linenumber</b> attributes.<br><br>
 		<pre><code class="html">
-  &lt;table class="table table-condensed table-striped" store="cowboys" autoload linenumber&gt;
-  	&lt;thead&gt;  
-  	  &lt;tr&gt;
-  	  	&lt;th&gt;Cowboy&lt;/th&gt;&lt;th&gt;Country&lt;/th&gt;&lt;th&gt;Revolver&lt;/th&gt;
-	  &lt;/tr&gt;
-	&lt;/thead&gt;
-  	&lt;tbody&gt;  
-  	  &lt;tr&gt;
-  	  	&lt;td&gt;{{cowboy}}&lt;/td&gt;&lt;td&gt;{{country}}&lt;/td&gt;&lt;td&gt;{{revolver}}&lt;/td&gt;
-	  &lt;/tr&gt;
-	&lt;/tbody&gt;
-  &lt;/table&gt;
+  <table class="table table-condensed table-striped" store="cowboys" autoload linenumber>
+  	<thead>;  
+  	  <tr>
+  	  	<th>Cowboy</th><th>Country</th><th>Revolver</th>
+	  </tr>
+	</thead>
+  	<tbody> 
+  	  <tr>
+  	  	<td>{{cowboy}}></td><td>{{country}}</td><td>{{revolver}}</td>
+	  </tr>
+	</tbody>
+  </table>
 
-  &lt;ul class="list-group" store="cowboys" placeholder="Country" placeholderclasses="list-group-item-secondary" autoload&gt;
-  	 &lt;li class="list-group-item""&gt;{{cowboy}}&lt;/li&gt;
-  &lt;/ul&gt;
+  <ul class="list-group" store="cowboys" placeholder="Country" placeholderclasses="list-group-item-secondary" autoload>
+  	 <li class="list-group-item"">{{cowboy}}</li>;
+  </ul>
 
-  &lt;select class="custom-select" store="cowboys" placeholder="Select revolver..." autoload&gt;
-	&lt;option&gt;{{revolver}}&lt;/option&gt;
-  &lt;/select&gt;
+  <select class="custom-select" store="cowboys" placeholder="Select revolver..." autoload>
+	<option>{{revolver}}</option>
+  </select>
 		</code></pre><br>
 		The <b>cowboys</b> store inside control class...<br>
 		<pre><code class="javascript">
@@ -212,12 +147,12 @@ Check console to see form submited values.<br><br>
 		<br><br>In the scheme above we see that <b>cowboys view</b> has imported various components.<br>
 		Now for example we want to update <b>cowboys store</b> and <b>rifle store</b> on form save action, so we define the target store like this:<br><br>
 		<pre><code class="html">
- &lt;form id="cowyboysform" store="cowyboysform" targetstore="cowboys,rifle"&gt;
-  	&lt;!-- local fields and imported cowboy list --&gt;
-  	&lt;!-- ... --&gt;
- 	&lt;button cowyboysform="save"&gt;Save&lt;/button&gt;
-  	&lt;button cowyboysform="delete"&gt;Delete&lt;/button&gt;
-  &lt;/form&gt;
+<form id="cowyboysform" store="cowyboysform" targetstore="cowboys,rifle">
+  	<!-- local fields and imported cowboy list -->
+  	<!-- ... -->
+ 	<button cowyboysform="save">Save</button>
+  	<button cowyboysform="delete">Delete</button>
+  </form>
 		</code></pre>
 		<br>
 		When the form is saved it affects the <b>cowboy store</b> and <b>rifle store</b> and reload the stores for these two defined elements.<br>
@@ -225,18 +160,18 @@ Check console to see form submited values.<br><br>
 		At this point we need to target store in nested imported components, we target <b>cowboyslist store</b> from <b>rifle control</b><br>
 		because the cowboy list is, for example, relative to rifle brand and hosts the storeName, so we target (in relation with above scheme) this store like:<br><br>
 		<pre><code class="html">
-  &lt;table id="rifleview" class="table table-striped" store="rifle" targetstore="cowboys.cowboysform.cowboyslist.storeName" autoload&gt;
-  	&lt;thead&gt;  
-  	  &lt;tr&gt;
-  	  	&lt;th&gt;Rifle&lt;/th&gt;&lt;th&gt;Manufacturer&lt;/th&gt;&lt;th&gt;Caliber&lt;/th&gt;
-	  &lt;/tr&gt;
-	&lt;/thead&gt;
-  	&lt;tbody&gt;  
-  	  &lt;tr&gt;
-  	  	&lt;td&gt;{{rifle}}&lt;/td&gt;&lt;td&gt;{{manufacturer}}&lt;/td&gt;&lt;td&gt;{{caliber}}&lt;/td&gt;
-	  &lt;/tr&gt;
-	&lt;/tbody&gt;
-  &lt;/table&gt;
+  <table id="rifleview" class="table table-striped" store="rifle" targetstore="cowboys.cowboysform.cowboyslist.storeName" autoload>
+  	<thead>  
+  	  <tr>
+  	  	<th>Rifle</th><th>Manufacturer</th><th>Caliber</th>
+	  </tr>
+	</thead>
+  	<tbody> 
+  	  <tr>
+  	  	<td>{{rifle}}</td><td>{{manufacturer}}</td><td>{{caliber}}</td>
+	  </tr>
+	</tbody>
+  </table>
 		</code></pre>
 		<br>No matter if the components are all imported to one view, like the scheme above shows, we have to access cross component stores<br>because every element with store belongs to its component.<br>
 		For accessing the <b>cowboyslist store</b> programmatically from <b>rifle control</b> then we use:<br><br>
