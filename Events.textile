@@ -1,0 +1,136 @@
+<h2>DOM Events</h2>
+		<div><br><b>DOM event list</b><br><br>Bellow is a complete DOM event list used by the framework.</div><br>
+		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
+			<thead>
+				<tr>
+					<th>Before action event name</th><th>Event name</th><th>After action event name</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>beforefocus</td><td>focus</td><td>afterfocus</td>
+				</tr>
+				<tr>
+					<td>beforeclick</td><td>click</td><td>afterclick</td>
+				</tr>
+				<tr>
+					<td>beforechange</td><td>change</td><td>afterchange</td>
+				</tr>
+				<tr>
+					<td>beforeselect</td><td>select</td><td>afterselect</td>
+				</tr>
+				<tr>
+					<td>beforemousemove</td><td>mousemove</td><td>aftermousemove</td>
+				</tr>
+				<tr>
+					<td>beforemouseover</td><td>mouseover</td><td>aftermouseover</td>
+				</tr>
+				<tr>
+					<td>beforemouseout</td><td>mouseout</td><td>aftermouseout</td>
+				</tr>
+				<tr>
+					<td>beforemousedown</td><td>mousedown</td><td>aftermousedown</td>
+				</tr>
+				<tr>
+					<td>beforemouseup</td><td>mouseup</td><td>aftermouseup</td>
+				</tr>
+				<tr>
+					<td>beforekeyup</td><td>keyup</td><td>afterkeyup</td>
+				</tr>
+				<tr>
+					<td>beforekeydown</td><td>keydown</td><td>afterkeydown</td>
+				</tr>
+				<tr>
+					<td>beforedragstart</td><td>dragstart</td><td>afterdragstart</td>
+				</tr>
+				<tr>
+					<td>beforedragover</td><td>dragover</td><td>afterdragover</td>
+				</tr>
+				<tr>
+					<td>beforedrop</td><td>drop</td><td>afterdrop</td>
+				</tr>
+				<tr>
+					<td>beforeadd</td><td>add</td><td>afteradd</td>
+				</tr>
+				<tr>
+					<td>beforeremove</td><td>remove</td><td>afterremove</td>
+				</tr>
+				<tr>
+					<td>beforeshow</td><td>show</td><td>aftershow</td>
+				</tr>
+				<tr>
+					<td>beforehide</td><td>hide</td><td>afterhide</td>
+				</tr> 
+			</tbody>
+		</table>
+		</code></pre>
+		<div><br><b>Event definition in template</b><br><br>The event format has to be event:method formated pair listed by comma.<br>Then add class methods with defined event method name like bellow.<br>
+			The method called pass the element caller and the event as parameters. If the event has a before instance or is an after event instance then third parameter is passed as the result of the prior function.
+			<br><br>
+		When the button is clicked the beforeclick event triggers. When the beforeclick event is done then the click event unsets the beforeclick event.<br>
+		The button does not alert the second time because beforeclick event is unset.<br>
+		The before event pass data if returned something to current event and current event pass data if return to after event.<br>
+		The current event can be stoped if before event return false, and the after event cn be stopped if the current event returns false.
+		<br><br>tpl/hellotpl.html</div>		
+		<pre><code class="html">
+	&lt;button events="beforeclick: myBeforeClickMethod, click: myClickMethod"&gt;Hello AjviJS&lt;/button&gt;
+		</code></pre>
+		<div><br>src/hellocmp.js</div>
+		<pre><code class="javascript">	
+	// src/hellocmp.js
+	// Required import for component class extension.
+	import {ajvi} from 'ajvijs/abstract.js'
+	// Optional template import. Note there are no brackets when importing markup templates.
+	import hellotpl from './../tpl/hellotpl.html'
+
+	export class hellocmp extends ajvi {
+
+		constructor() {
+			// Call super constructor and register template for the component.
+			super({
+				template: hellotpl
+			})	
+		}
+
+		/**
+		* @desc My before click method
+		* @param (object) element - Event hosted element
+		* @param (object) event - Triggered event
+		*/
+		myBeforeClickMethod(element, event) {
+			// do something
+			// ...
+
+			alert(element.innerHTML)
+		}
+
+			/**
+		* @desc My click method
+		* @param (object) element - Event hosted element
+		* @param (object) event - Triggered event
+		* @param (mixed) data - Data if the before click event returns something
+		*/
+		myClickMethod(element, event, data) {
+			// do something
+			// ...
+
+			// Unset beforeclick event from element
+			this.unsetEvent(element, 'beforeclick')
+		}
+
+	}
+		</code></pre><br><br>
+		When the event is assigned programmatically to an element object then the parameters passed to the method are the object scope,
+		so you dont have to bind <b>this</b> to the method, the element object caller, the event itself and data as forth parameter in case the event has a predecessor.
+		<br><br>
+		<pre><code class="javascript">
+	//...
+
+	this.setEvent(myElement, 'mousedown', this.myMethod)
+
+	// no need to bind scope like this.setEvent(myElement, 'mousedown', this.myMethod.bind(this))
+	// scope parameter is the current class scope
+	//...
+
+	myMethod(scope, element, event[, data])	
+		</code></pre><br><br>
