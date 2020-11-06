@@ -11,6 +11,7 @@ import cowboys from './../tpl/cowboys.html'
 // Import component to render
 import {cowboylist} from './cowboylist.js'
 
+
 export class cowboys extends elements {
 
 	constructor() {
@@ -61,6 +62,7 @@ export class cowboys extends elements {
 import {elements} from 'ajvijs/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
 import {cowboylist} from './../tpl/cowboylist.html'
+
 
 export class cowboylist extends elements {
 
