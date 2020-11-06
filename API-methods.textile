@@ -40,6 +40,21 @@
 					<th >Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
+<pre><code class="javascript">  DOMElement.State()</code></pre>
+		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
+				<tr>
+					<th >Method description</th><td>Get or set element view state</td>
+				</tr>
+				<tr>
+					<th >Parameter type</th><th >Description</th>
+				</tr>
+				<tr>
+					<td><i>object</i></td><td>View state</td>
+				</tr>
+				<tr>
+					<th >Returned value</th><td>object</td>
+				</tr>
+		</table><br><br>
 		<pre><code class="javascript">  DOMElement.Id()</code></pre>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
