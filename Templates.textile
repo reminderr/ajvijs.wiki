@@ -30,12 +30,12 @@ export class cowboys extends elements {
  		// In case we need to manipulate container component from list component.
  		this.cowboylist = new cowboylist(this)
 
- 		this.cowboylist.render(this.getId('cowboys')).then(() => {
- 			// We now call the cowboylist method to remove button event click.
- 			// It is possible from here with "this" scope, 
- 			// but we want understand how to use this component instance registered into cowboylist
- 			this.cowboylist.removeButtonClick(element, event)
- 		})
+ 		 this.cowboylist.render(this.getId('cowboys')).then(() => {
+ 			 // We now call the cowboylist method to remove button event click.
+ 			 // It is possible from here with "this" scope, 
+ 			 // but we want understand how to use this component instance registered into cowboylist
+ 			 this.cowboylist.removeButtonClick(element, event)
+ 		 })
  	}
 
  	/**
