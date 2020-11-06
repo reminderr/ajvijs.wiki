@@ -1,40 +1,42 @@
+Applying store on form
 
-		<div><br><b>Applying store on form</b>
-			<br><br>This example shows how to apply custom store on form element and use default store <b>save</b> and <b>delete</b> actions.<br>
-		In this case we use the Bootstrap template and validate the form with Bootstrap javascript inside the store object.</div><br>		
+This example shows how to apply custom store on form element and use default store save and delete actions.
+In this case we use the Bootstrap template and validate the form with Bootstrap javascript inside the store object.
+
 We first set the form in the template and then include it and register in our class.
-<br><br>
+
 tpl/formstore_tpl.js
-<pre><code class="html">
+ <pre><code>
 	<form store="cowboyStore" class="needs-validation" novalidate>
 		<!-- form fields -->
 		<!-- ... -->
-		<button class="btn btn-primary" cowboyStore="save">Submit cowboy<;/button>
-	<form>
+		<button class="btn btn-primary" cowboyStore="save">Submit cowboy<//button>
+	<//form>
+ </code></pre>
 
-</code></pre>
-<br>The store name that we defined in form store is used as method name in class.<br><br>
+The store name that we defined in form store is used as method name in class.
+
 The HTTP response from mocks/signup.json should be
-<pre><code class="json">
+  <pre><code>
   {
     "saved": "true"
   }
-
+ 
 </code></pre>
-<br><br>
+
 src/formstore.js
-<pre><code class="javascript">
+  <pre><code>
 	import {elements} from 'ajvijs/abstract.js'
 	import cowboy_tpl from './../tpl/cowboy_tpl.html'
-
+ 
 	export class cowboy extends elements {
-
+ 
 		constructor() {
 			super({
 				template: cowboy_tpl
 			})		
 		}
-
+ 
 		cowboyStore(store, element) {
 			store.save = {
 			  url: 'mocks/signup.json',
@@ -50,43 +52,50 @@ src/formstore.js
 			  }
 			}
 		}
-
+ 
 		validateCowboy(event, element) {
 		    // form.checkValidity() is Bootstrap framework function
 			return element.checkValidity() ? true : element.classList.add('was-validated')
 		}
-
+ 
 	}
+ </code></pre>
 
-</code></pre>
-<br>When we setup the store object into our store method, we define the <b>approved</b> property and set the custom function for form validation or other needs<br>prior the <b>save</b> action is executed.<br>If approved property is not set then the <b>save</b> action proceeds.<br>
-In this case we use Bootstrap validation.<br>When the function returns true the store can process the <b>save</b> action. <br>
-<div><br><b>Applying store tables, div tables, lists or select fields</b>
-			<br><br>This example shows how to apply custom store on table, list and select with <b>autoload</b> and <b>linenumber</b> attributes.<br><br>
-		<pre><code class="html">
+When we setup the store object into our store method, we define the approved property and set the custom function for form validation or other needs
+prior the save action is executed.
+If approved property is not set then the save action proceeds.
+In this case we use Bootstrap validation.
+When the function returns true the store can process the save action.
+
+
+Applying store tables, div tables, lists or select fields
+
+This example shows how to apply custom store on table, list and select with autoload and linenumber attributes.
+
+ <code><pre>
   <table class="table table-condensed table-striped" store="cowboys" autoload linenumber>
-  	<thead>;  
+  	<thead>  
   	  <tr>
   	  	<th>Cowboy</th><th>Country</th><th>Revolver</th>
-	  </tr>
-	</thead>
-  	<tbody> 
+	  <//tr>
+	<//thead>
+  	<tbody>  
   	  <tr>
-  	  	<td>{{cowboy}}></td><td>{{country}}</td><td>{{revolver}}</td>
-	  </tr>
-	</tbody>
-  </table>
-
+  	  	<td>{{cowboy}}</td><td>{{country}}</td><td>{{revolver}}</td>
+	  <//tr>
+	<//tbody>
+  <//table>
+ 
   <ul class="list-group" store="cowboys" placeholder="Country" placeholderclasses="list-group-item-secondary" autoload>
-  	 <li class="list-group-item"">{{cowboy}}</li>;
-  </ul>
-
+  	 <li class="list-group-item"">{{cowboy}}<//li>
+  <//ul>
+ 
   <select class="custom-select" store="cowboys" placeholder="Select revolver..." autoload>
-	<option>{{revolver}}</option>
-  </select>
-		</code></pre><br>
-		The <b>cowboys</b> store inside control class...<br>
-		<pre><code class="javascript">
+	<option>{{revolver}}<//option>
+  <//select>
+</code></pre>
+The cowboys store inside control class...
+ <code><pre>
 	cowboys(store, element) {
 		store.fill = {
 			url: 'mocks/cowboys.json',
@@ -96,9 +105,9 @@ In this case we use Bootstrap validation.<br>When the function returns true the 
 			}
 		}
 	}
-		</code></pre><br>
-		or inside a class method.<br>
-		<pre><code class="javascript">
+</code></pre>
+or inside a class method.
+ <code><pre>
 	myclassmethod() {
 		this.cowboys = (store, element) => {
 			store.fill = {
@@ -110,95 +119,70 @@ In this case we use Bootstrap validation.<br>When the function returns true the 
 			}
 		}
 	}
-		</code></pre><br>
-		Live examples of table, list and select with the same store defined in control as above. Check the rendered elements in developer console to see the result.<br><br>
-		<b>Cowboys table</b><br>
-		 <table class="table table-condensed table-striped" store="cowboys" autoload linenumber>
-		  	<thead>  
-		  	  <tr>
-		  	  	<th>Cowboy</th><th>Country</th><th>Revolver</th>
-			  </tr>
-			</thead>
-		  	<tbody>  
-		  	  <tr>
-		  	  	<td>{{cowboy}}</td><td>{{country}}</td><td>{{revolver}}</td>
-			  </tr>
-			</tbody>
-		  </table>
-		  <br><br>
-		  <div class="row">
-		  	<div class="col-md-6">
-		  <b>Cowboys country list</b><br>
-		  <ul class="list-group" store="cowboys" placeholder="Country" placeholderclasses="list-group-item-secondary" autoload>
-		  	<li class="list-group-item">{{country}}</li>
-		  </ul>
-		  <br><br>
-		  <b>Cowboys revolver select</b><br>
-		  <select class="custom-select" store="cowboys" placeholder="Select revolver..." autoload>
-		  	<option>{{revolver}}</option>
-		  </select></div></div> <br>
-		  <div class="row">
-	  		<div sytle="col-md-6"><br>
-	  			Click on image to enlarge
-		 		<img id="storediagram" src="assets/imgs/store_reference.png" style="width: 100%; cursor: pointer;">
-		 	</div>
-		 </div>
-		<div><br><b>Targeting stores in cross control enviorment</b>
-		<br><br>In the scheme above we see that <b>cowboys view</b> has imported various components.<br>
-		Now for example we want to update <b>cowboys store</b> and <b>rifle store</b> on form save action, so we define the target store like this:<br><br>
-		<pre><code class="html">
-<form id="cowyboysform" store="cowyboysform" targetstore="cowboys,rifle">
+	</code></pre>
+
+Targeting stores in cross control enviorment
+
+In the scheme above we see that cowboys view has imported various components.
+Now for example we want to update cowboys store and rifle store on form save action, so we define the target store like this:
+
+<code><pre> 
+ <form id="cowyboysform" store="cowyboysform" targetstore="cowboys,rifle">
   	<!-- local fields and imported cowboy list -->
   	<!-- ... -->
- 	<button cowyboysform="save">Save</button>
-  	<button cowyboysform="delete">Delete</button>
-  </form>
-		</code></pre>
-		<br>
-		When the form is saved it affects the <b>cowboy store</b> and <b>rifle store</b> and reload the stores for these two defined elements.<br>
-		For targeting more stores just separate it by comma.<br>
-		At this point we need to target store in nested imported components, we target <b>cowboyslist store</b> from <b>rifle control</b><br>
-		because the cowboy list is, for example, relative to rifle brand and hosts the storeName, so we target (in relation with above scheme) this store like:<br><br>
-		<pre><code class="html">
+ 	<button cowyboysform="save">Save<//button>
+  	<button cowyboysform="delete">Delete<//button>
+  <//form>
+</code></pre>
+When the form is saved it affects the cowboy store and rifle store and reload the stores for these two defined elements.
+For targeting more stores just separate it by comma.
+At this point we need to target store in nested imported components, we target cowboyslist store from rifle control
+because the cowboy list is, for example, relative to rifle brand and hosts the storeName, so we target (in relation with above scheme) this store like:
+
+ <code><pre>
   <table id="rifleview" class="table table-striped" store="rifle" targetstore="cowboys.cowboysform.cowboyslist.storeName" autoload>
   	<thead>  
   	  <tr>
   	  	<th>Rifle</th><th>Manufacturer</th><th>Caliber</th>
-	  </tr>
-	</thead>
-  	<tbody> 
+	  <//tr>
+	<//thead>
+  	<tbody>  
   	  <tr>
   	  	<td>{{rifle}}</td><td>{{manufacturer}}</td><td>{{caliber}}</td>
-	  </tr>
-	</tbody>
-  </table>
-		</code></pre>
-		<br>No matter if the components are all imported to one view, like the scheme above shows, we have to access cross component stores<br>because every element with store belongs to its component.<br>
-		For accessing the <b>cowboyslist store</b> programmatically from <b>rifle control</b> then we use:<br><br>
-		<pre><code class="javascript">
-	this.cowboys.cowboysform.cowboyslist.getStoreByDOM(this.getId('cowboyslist'))
+	  <//tr>
+	<//tbody>
+  <//table>
+</code></pre>
+No matter if the components are all imported to one view, like the scheme above shows, we have to access cross component stores
+because every element with store belongs to its component.
+For accessing the cowboyslist store programmatically from rifle control then we use:
 
+ <code><pre>
+	this.cowboys.cowboysform.cowboyslist.getStoreByDOM(this.getId('cowboyslist'))
+ 
 	this.cowboys.cowboysform.cowboyslist.getStoreByName(storeName)
-		</code></pre>
-		To achieve this behavior like in scheme above, we have to register scope in <b>cowboyslist control</b>, <b>cowboysform control</b> and <b>rifle control</b> like:<br><br>
-		<pre><code class="javascript">
+	</code></pre>
+To achieve this behavior like in scheme above, we have to register scope in cowboyslist control, cowboysform control and rifle control like:
+
+ <code><pre>
 	constructor(scope) {
 		super({
 			template: myComponentTemplate,
 			scope: scope
 		})		
 	}
-		</code></pre>
-		<br>
-		To link the element store to target store there is a method called <b>storeNameOnTarget(targetstore, data)</b> where data from table is passed<br>and can be set into target store parameters before the target element get its store data from the server.<br>
-		Or if the store is <b>save action</b> then the data parameter is returned from server.<br>
-		If the element have target store defined than <b>onclick</b> event is added to element item which pass the clicked row data to storeNameOnTarget method.<br>
-		The storeNameOnTarget method has to <b>return true</b> in order to proceed with target store execution.<br><br> 
-		<pre><code class="javascript">
+</code></pre>
+To link the element store to target store there is a method called storeNameOnTarget(targetstore, data) where data from table is passed
+and can be set into target store parameters before the target element get its store data from the server.
+Or if the store is save action then the data parameter is returned from server.
+If the element have target store defined than onclick event is added to element item which pass the clicked row data to storeNameOnTarget method.
+The storeNameOnTarget method has to return true in order to proceed with target store execution.
+
+ <code><pre>
 	cowboys(store, element) {
 		// fill data from array object or import
 		store.fillData(myStoreSynchObject)
-
+ 
 		// or fill data asynchronously from server
 		store.fill = {
 			url: 'mocks/cowboys.json',
@@ -208,9 +192,9 @@ In this case we use Bootstrap validation.<br>When the function returns true the 
 			}
 		}
 	}
-
+ 
 	cowboysOnTarget(targetStore, element, data) {
-
+ 
 		switch(data.storeType) {
 			case 'fill':
 				let params = {
@@ -227,1009 +211,4 @@ In this case we use Bootstrap validation.<br>When the function returns true the 
 			break
 		}
 			
-	}
-		</code></pre><br>
-		Live example of list with target asynchronous store to another list<br><br>
-		<div class="row">
-			<div class="col-md-4">
-				<ul class="list-group" store="cowboys" targetstore="indians" placeholder="Cowboys" placeholderclasses="list-group-item-primary" activeclasses="active" autoload>
-			  	 <li class="list-group-item">{{cowboy}}</li>
-			  </ul>
-			</div>
-			<div class="col-md-4">
-				<ul class="list-group" store="indians" placeholder="Indians" placeholderclasses="list-group-item-success" autoload>
-			  	 <li class="list-group-item">{{indians}}</li>
-			  </ul>
-			</div>
-		</div>
-		<br><br>
-		Code sample of the example above where we can see synchronous and asynchronous data loading.<br><br>
-	<div class="row"><div class="col-md-12">
-		<ul class="nav nav-tabs" id="myTab" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#template" role="tab" aria-controls="template" aria-selected="true">Template</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="profile-tab" data-toggle="tab" href="#control" role="tab" aria-controls="control" aria-selected="false">Control</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#datajson" role="tab" aria-controls="datajson" aria-selected="false">Data</a>
-  </li>
-</ul>
-<div class="tab-content" id="myTabContent">
-  <div class="tab-pane fade show active" id="template" role="tabpanel" aria-labelledby="home-tab">
-  	<pre style="width: 100% !important"><code class="html">
-	&lt;div class="row"&gt;
-		&lt;div class="col-md-3"&gt;
-			&lt;ul class="list-group" store="cowboys" targetstore="indians" placeholder="Cowboys" placeholderclasses="list-group-item-primary" activeclasses="active" autoload&gt;
-		  	 &lt;li class="list-group-item">{{cowboy}}&lt;/li&gt;
-		  &lt;/ul&gt;
-		&lt;/div&gt;
-		&lt;div class="col-md-3"&gt;
-			&lt;ul class="list-group" store="indians" placeholder="Indians" placeholderclasses="list-group-item-success" autoload&gt;
-		  	 &lt;li class="list-group-item"&gt;{{indians}}&lt;/li&gt;
-		  &lt;/ul&gt;
-		&lt;/div&gt;
-	&lt;/div&gt;
-  	</code></pre>
-  </div>
-  <div class="tab-pane fade" id="control" role="tabpanel" aria-labelledby="profile-tab">
-  <pre><code class="javascript">
-import {ajvi} from 'ajvijs/abstract.js'
-import western_tpl from './../tpl/western_tpl.html'
-import cowboysdata from './../mocks/cowboys.json'
-
-export class western extends ajvi {
-
-	constructor() {
-		super({
-			template: western_tpl
-		})		
-	}
-
-	cowboys(store, element) {
-		// fill data from import
-		store.fillData(cowboysdata) 
-	}
-
-	cowboysOnTarget(targetstore, element, data) {
-		// set id from clicked list row
-		let params = {
-			id: data.id
-		}
-		targetstore.setParams('fill', params)
-		return true
-	}
-
-	indians(store, element) {
-		store.fill = {
-			url: 'mocks/indians.php',
-			response: 'json'
-		}
-	}
-
-}
-  	</code></pre>
-  </div>
-  <div class="tab-pane fade" id="datajson" role="tabpanel" aria-labelledby="contact-tab">
-  <br>Cowboys data from mocks/cowboys.json
-  <pre><code class="json">
-	[{
-		"id": "1",
-		"cowboy": "John Wayne",
-		"country": "Texas",
-		"revolver": "Colt"
-	},{
-		"id": "2",
-		"cowboy": "Clint Eastwood",
-		"country": "California",
-		"revolver": "Smith & Wesson"
-	},{
-		"id": "3",
-		"cowboy": "Gary Cooper",
-		"country": "Montana",
-		"revolver": "LeMat"
-	}]
-	</code></pre><br>
-	Indians data from mocks/indians.php
-	<pre><code class="php">
-&lt;?php
-
-	$indians = [];
-	$id = isset($_POST['id']) ? $_POST['id'] : 123;
-
-	switch($id) {
-		case 1:
-			array_push($indians, ['id' => 1, 'indians' => 'Eyes Open']);
-			array_push($indians, ['id' => 2, 'indians' => 'Iron Shirt']);
-			array_push($indians, ['id' => 3, 'indians' => 'Black Hawk']);
-		break;
-		case 2:
-			array_push($indians, ['id' => 1, 'indians' => 'Dull Knife']);
-			array_push($indians, ['id' => 2, 'indians' => 'Crow King']);
-			array_push($indians, ['id' => 3, 'indians' => 'Sad Owl']);
-		break;
-		case 3:
-			array_push($indians, ['id' => 1, 'indians' => 'Wild Horse']);
-			array_push($indians, ['id' => 2, 'indians' => 'Tall Bear']);
-			array_push($indians, ['id' => 3, 'indians' => 'Swift Bird']);
-		break;
-	}
-
-	print json_encode($indians);
-
-?&gt;
-  	</code></pre>
-  </div>
-</div></div></div><br><br>
-Live example of list store targeting form store, then form on save targeting list store and reload it (note that the example has dummy data).<br>
-Check the immediate console for monitoring data request proccess.<br><br>
-<div class="row">
-	<div class="col-md-12">
- <table class="table table-condensed table-striped" store="cowboyslist" targetstore="cowboysform" linenumber>
-  	<thead>  
-  	  <tr>
-  	  	<th>Cowboy</th><th>Country</th><th>Revolver</th><th>Indians</th>
-	  </tr>
-	</thead>
-  	<tbody>  
-  	  <tr>
-  	  	<td>{{cowboy}}</td><td>{{country}}</td><td>{{revolver}}</td><td>{{indians}}</td>
-	  </tr>
-	</tbody>
-  </table>
-	</div>
-	<div class="col-md-6">
-	<form onsubmit="return false;" store="cowboysform" targetstore="cowboyslist" class="needs-validation" novalidate>
-	  <div class="form-row">
-	    <div class="col-md-6 mb-3">
-	      <label for="validationDefault01">Cowboy</label>
-	      <input type="text" class="form-control" id="cowboy" required>
-	      <div class="invalid-feedback">
-	        Insert cowboy.
-	      </div>
-	    </div>
-	    <div class="col-md-6 mb-3">
-	      <label for="validationDefault02">Country</label>
-	      <input type="text" class="form-control" id="country" required>
-	      <div class="invalid-feedback">
-	        Insert country.
-	      </div>
-	    </div>
-	  </div>
-	  <div class="form-row">
-	    <div class="col-md-6 mb-3">
-	      <label for="validationDefault03">Revolver</label>
-	      <input type="text" class="form-control" id="revolver" required>
-	      <div class="invalid-feedback">
-	        Insert revolver.
-	      </div>
-	    </div>
-	    <div class="col-md-3 mb-3">
-	      <label for="validationDefault04">Indians</label>
-	      <select class="custom-select" style="width: 180px" id="indians" store="indianslist" placeholder="Select indians..." required>
-	        <option>{{indians}}</option>
-	      </select>
-	      <div class="invalid-feedback">
-	        Select indian.
-	      </div>
-	    </div>
-	</div>
-	  <button class="btn btn-primary" cowboysform="save">Submit cowboy</button>
-</form>
-	</div>
-</div><br><br>
-Code sample of the above control with cross target store <b>view -> form on click</b> and <b>form -> view on save</b>.<br>
-If the view has id or other fields that are not rendered because of placeholders, this data are all passed to form and ih the form does not contains the item key as input to fill then creates hidden inputs with key as id and value as value and process it when form is saved.<br>
-This is done in order to update forms or preprocess the hidden data in on target methods or tore defined events.
-<br><br>
-	<div class="row"><div class="col-md-12">
-		<ul class="nav nav-tabs" id="viewform" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#template2" role="tab" aria-controls="template2" aria-selected="true">Template</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="profile-tab" data-toggle="tab" href="#control2" role="tab" aria-controls="control2" aria-selected="false">Control</a>
-  </li>
-</ul>
-<div class="tab-content" id="myTabContent">
-  <div class="tab-pane fade show active" id="template2" role="tabpanel" aria-labelledby="home-tab">
-  	<pre style="width: 100% !important"><code class="html">
- &lt;table class="table table-condensed table-striped" store="cowboyslist" targetstore="cowboysform" linenumber&gt;
-  	&lt;thead&gt; 
-  	  &lt;tr&gt;
-  	  	&lt;th&gt;Cowboy&lt;/th&gt;&lt;th&gt;Country&lt;/th&gt;&lt;th&gt;Revolver&lt;/th&gt;&lt;th&gt;Indians&lt;/th&gt;
-	  &lt;/tr&gt;
-	&lt;/thead&gt;
-  	&lt;tbody&gt; 
-  	  &lt;tr&gt;
-  	  	&lt;td&gt;{{cowboy}}&lt;/td&gt;&lt;td&gt;{{country}}&lt;/td&gt;&lt;td&gt;{{revolver}}&lt;/td&gt;&lt;td&gt;{{indians}}&lt;/td&gt;
-	  &lt;/tr&gt;
-	&lt;/tbody&gt;
-  &lt;/table&gt;
-
-  &lt;form store="cowboysform" targetstore="cowboyslist" class="needs-validation" novalidate>
-	  &lt;-- form fields --&gt;
-	  &lt;-- ... --&gt;
-	    &lt;div class="col-md-3 mb-3"&gt;
-	      &lt;label for="indians">Indians&lt;/label&gt;
-	      &lt;select class="custom-select" style="width: 180px" id="indians" store="indianslist" placeholder="Select indians..." required&gt;
-	        &lt;option&gt;{{indians}}&lt;/option&gt;
-	      &lt;/select&gt;
-	      &lt;div class="invalid-feedback"&gt;
-	        Select indian.
-	      &lt;/div&gt;
-	    &lt;/div&gt;
-	  &lt;button class="btn btn-primary" cowboysform="save"&gt;Submit cowboy&lt;/button&gt;
-  &lt;/form&gt;
-  	</code></pre>
-  </div>
-  <div class="tab-pane fade" id="control2" role="tabpanel" aria-labelledby="profile-tab">
-  <pre style="width: 100%"><code class="javascript">
-import {ajvi} from 'ajvijs/abstract.js'
-import western_tpl from './../tpl/western_tpl.html'
-import cowboysdata from './../mocks/cowboys.json'
-import indiansdata from './../mocks/indians.json'
-
-export class western extends ajvi {
-
-	constructor() {
-		super({
-			template: western_tpl
-		})		
-	}
-
-	cowboyslist(store, element) {
-		// fill data from imported json or json variable
-		store.fillData(cowboysdata)
-
-		// or asynchronously from file
-		store.fill = {
-			url: 'mocks/cowboys.json',
-			response: 'json'
-		}
-	}
-
-	cowboyslistOnTarget(targetstore, element, data) {
-		// here we use synchronous loading data and prevent further store actions by returning false
-		// since the cowboysform store does not have store.fill setup
-		targetstore.fillData(data)	
-		return false
-	}
-
-	cowboysform(store, element) {
-		store.save = {
-			url: 'mocks/signup.json',
-			response: 'json',
-			approved: this.validateCowboy,
-			events: {
-				loadend: e => {
-					store.getResponse('save').saved && 
-						alert(JSON.stringify(store.getParams('save'), null, 4))
-				}
-			}
-		}
-	}
-
-	cowboysformOnTarget(targetstore, element, data) {
-		let params = {
-			id: data.lastID
-		}
-		targetstore.setParams('fill', params)
-	}
-
-	indianslist(store, element) {
-		store.fillData(indiansdata)
-	}
-
-	validateCowboy(element) {
-	    // form.checkValidity() is Bootstrap framework function
-		return element.checkValidity() ? true : element.classList.add('was-validated')
-	}
-
-}
-  	</code></pre>
-  </div>
-</div></div>
-<br><br>
-<div><br>
-In the example bellow we have editable view with various input types. The first view component is rendered with <b>table tag</b> and the second with <b>div tag</b>, see the code bellow.<br>The framework allows you to customize every input type, in this case the <b>tail.datetime</b> module is used for date or date time inputs, you can customize date field input with datetime picker module of your choice.<br>Double click the cell to activate editable functions and navigate with arrows through the view, add or delete rows and navigate view pages with pagination control.<br>If the view has <b>editable</b> attribute added then the field rules have to be defined. For the complete list of field rules see the <b>properties</b> section.</div>
-<br><br>
-View with Bootstrap table example:<br><br>
-<table class="table table-condensed table-striped" store="cowboysview" paginate="4" editable autoload linenumber>
-			  	<thead>
-			  		<tr>
-			  			<th>Cowboy</th>
-			  			<th>Birth</th>
-			  			<th>Country</th>
-			  			<th>Sheriff</th>
-			  			<th>Wanted</th>
-			  			<th>Start duty</th>
-			  			<th>End duty</th>
-			  			<th>Arrested</th>
-			  			<th>Indian allies</th>
-			  			<th>Riding</th>
-			  			<th>
-			  				<div class="btn-group" role="group">
-			  					<button class="btn btn-outline-success btn-sm" cowboysview="add">Add</button> 
-			  					<button class="btn btn-outline-primary btn-sm" cowboysview="save">Save</button>
-			  				</div>
-			  			</th>
-			  		</tr>
-			  	</thead>
-			  	<tbody>
-			  		<tr>
-			  			<td>{{cowboy}}</td>
-			  			<td>{{birth}}</td>
-			  			<td>{{country}}</td>
-			  			<td>{{sheriff}}</td>
-			  			<td>{{wanted}}</td>
-			  			<td>{{startduty}}</td>
-			  			<td>{{endduty}}</td>
-			  			<td>{{arrested}}</td>
-			  			<td>{{allies}}</td>
-			  			<td>{{riding}}</td>
-			  			<td><button class="btn btn-outline-warning btn-sm btn-block" cowboysview="delete">Delete</button></td>
-			  		</tr>
-			  	</tbody>
-			  	<tfoot>
-			  		<tr>
-			  			<th colspan="11">
-			  				<div class="btn-group" role="group">
-			  					<button class="btn btn-outline-success btn-sm" cowboysview="first"><<</button> 
-			  					<button class="btn btn-outline-primary btn-sm" cowboysview="prev"><</button>
-			  					<input type="text" class="form-control" style="width: 60px; text-align: center;" cowboysview="page">
-			  					<button class="btn btn-outline-primary btn-sm" cowboysview="next">></button> 
-			  					<button class="btn btn-outline-success btn-sm" cowboysview="last">>></button>
-			  				</div>
-			  			</th>
-			  		</tr>
-			  	</tfoot>
-			  </table><br>
-			 View with div tag example:<br><br>
-<div class="table" store="cowboysview" paginate="4" editable autoload linenumber>
-			  	<div class="tablehead">
-			  		<div class="tablerow">
-			  			<div class="tablecell">Cowboy</div>
-			  			<div class="tablecell">Birth</div>
-			  			<div class="tablecell">Country</div>
-			  			<div class="tablecell">Sheriff</div>
-			  			<div class="tablecell">Wanted</div>
-			  			<div class="tablecell">Start duty</div>
-			  			<div class="tablecell">End duty</div>
-			  			<div class="tablecell">Arrested</div>
-			  			<div class="tablecell">Indian allies</div>
-			  			<div class="tablecell">Riding</div>
-			  			<div class="tablecell">
-			  				<div class="btn-group" role="group">
-			  					<button class="btn btn-outline-success btn-sm" cowboysview="add">Add</button> 
-			  					<button class="btn btn-outline-primary btn-sm" cowboysview="save">Save</button>
-			  				</div>
-			  			</div>
-			  		</div>
-			  	</div>
-			  	<div class="tablebody">
-			  		<div class="tablerow">
-			  			<div class="tablecell">{{cowboy}}</div>
-			  			<div class="tablecell">{{birth}}</div>
-			  			<div class="tablecell">{{country}}</div>
-			  			<div class="tablecell">{{sheriff}}</div>
-			  			<div class="tablecell">{{wanted}}</div>
-			  			<div class="tablecell">{{startduty}}</div>
-			  			<div class="tablecell">{{endduty}}</div>
-			  			<div class="tablecell">{{arrested}}</div>
-			  			<div class="tablecell">{{allies}}</div>
-			  			<div class="tablecell">{{riding}}</div>
-			  			<div class="tablecell"><button class="btn btn-outline-warning btn-sm btn-block" cowboysview="delete">Delete</button></div>
-			  		</div>
-			  	</div>
-			  	<div class="tablefoot">
-		  			<div class="tablerow">
-		  				<div class="tablecell">
-			  				<div class="btn-group" role="group">
-			  					<button class="btn btn-outline-success btn-sm" cowboysview="first"><<</button> 
-			  					<button class="btn btn-outline-primary btn-sm" cowboysview="prev"><</button>
-			  					<input type="text" class="form-control" style="width: 60px; text-align: center;" cowboysview="page">
-			  					<button class="btn btn-outline-primary btn-sm" cowboysview="next">></button> 
-			  					<button class="btn btn-outline-success btn-sm" cowboysview="last">>></button>
-			  				</div>
-			  			</div>
-		  			</div>
-			  	</div>
-			  </div>
-			  <br>
-	<div class="row"><div class="col-md-12">
-<br><br>
-<ul class="nav nav-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#tabletag" role="tab" aria-controls="tabletag" aria-selected="true">Table</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="profile-tab" data-toggle="tab" href="#divtag" role="tab" aria-controls="divtag" aria-selected="false">Div</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#cssdiv" role="tab" aria-controls="cssdiv" aria-selected="false">CSS for div</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#viewcontrol" role="tab" aria-controls="viewcontrol" aria-selected="false">Control</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#fieldrules" role="tab" aria-controls="fieldrules" aria-selected="false">Field rules</a>
-  </li>
-   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#viewdata" role="tab" aria-controls="viewdata" aria-selected="false">Data</a>
-  </li>
-</ul>
-<div class="tab-content row" id="myTabContent">
-  <div class="tab-pane fade show active" id="tabletag" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="html">
- &lt;table class="table table-condensed table-striped" store="cowboysview" paginate="3" editable autoload linenumber&gt;
-  &lt;thead&gt;
-	&lt;tr&gt;
-	  &lt;th&gt;Cowboy&lt;/th&gt;
-	  &lt;th&gt;Birth&lt;/th&gt;
-	  &lt;th&gt;Country&lt;/th&gt;
-	  &lt;th&gt;Sheriff&lt;/th&gt;
-	  &lt;th&gt;Wanted&lt;/th&gt;
-	  &lt;th&gt;Start duty&lt;/th&gt;
-	  &lt;th&gt;End duty&lt;/th&gt;
-	  &lt;th&gt;Arrested&lt;/th&gt;
-	  &lt;th&gt;Indian allies&lt;/th&gt;
-	  &lt;th&gt;Riding&lt;/th&gt;
-	  &lt;th&gt;
-		&lt;div class="btn-group" role="group"&gt;
-		  &lt;button class="btn btn-outline-success btn-sm" cowboysview="add"&gt;Add&lt;/button&gt; 
-		   &lt;button class="btn btn-outline-primary btn-sm" cowboysview="save"&gt;Save&lt;/button&gt;
-		&lt;/div&gt;
-	  &lt;/th&gt;
-	&lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-	&lt;tr&gt;
-	  &lt;td&gt;{{cowboy}}&lt;/td&gt;
-	  &lt;td&gt;{{birth}}&lt;/td&gt;
-	  &lt;td&gt;{{country}}&lt;/td&gt;
-	  &lt;td&gt;{{sheriff}}&lt;/td&gt;
-	  &lt;td&gt;{{wanted}}&lt;/td&gt;
-	  &lt;td&gt;{{startduty}}&lt;/td&gt;
-	  &lt;td&gt;{{endduty}}&lt;/td&gt;
-	  &lt;td&gt;{{arrested}}&lt;/td&gt;
-	  &lt;td&gt;{{allies}}&lt;/td&gt;
-	  &lt;td&gt;{{riding}}&lt;/td&gt;
-	  &lt;td&gt;&lt;button class="btn btn-outline-warning btn-sm btn-block" cowboysview="delete"&gt;Delete&lt;/button&gt;&lt;/td&gt;
-	&lt;/tr&gt;
-  &lt;/tbody&gt;
-  &lt;tfoot&gt;
-	&lt;tr&gt;
-	  &lt;th colspan="11"&gt;
-		&lt;div class="btn-group" role="group"&gt;
-		  &lt;button class="btn btn-outline-success btn-sm" cowboysview="first"&gt;<<&lt;/button&gt; 
-		  &lt;button class="btn btn-outline-primary btn-sm" cowboysview="prev"&gt;<&lt;/button&gt;
-		  &lt;input type="text" class="form-control" style="width: 60px; text-align: center;" cowboysview="page"&gt;
-		  &lt;button class="btn btn-outline-primary btn-sm" cowboysview="next"&gt;>&lt;/button&gt; 
-		  &lt;button class="btn btn-outline-success btn-sm" cowboysview="last"&gt;>>&lt;/button&gt;
-		  &lt;/div&gt;
-	  &lt;/th&gt;
-	&lt;/tr&gt;
-  &lt;/tfoot&gt;
-&lt;/table&gt;
-  	</code></pre>
-  </div>
-   <div class="tab-pane fade" id="divtag" role="tabpanel" aria-labelledby="home-tab">
-   	<pre><code class="html">
-&lt;div class="table" store="cowboysview" paginate="3" editable autoload linenumber&gt;
-  &lt;div class="tablehead"&gt;
-	&lt;div class="tablerow"&gt;
-		&lt;div class="tablecell"&gt;Cowboy&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Birth&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Country&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Sheriff&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Wanted&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Start duty&lt;/div&gt;
-		&lt;div class="tablecell"&gt;End duty&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Arrested&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Indian allies&lt;/div&gt;
-		&lt;div class="tablecell"&gt;Riding&lt;/div&gt;
-		&lt;div class="tablecell"&gt;
-			&lt;div class="btn-group" role="group"&gt;
-				&lt;button class="btn btn-outline-success btn-sm" cowboysview="add"&gt;Add&lt;/button&gt; 
-				&lt;button class="btn btn-outline-primary btn-sm" cowboysview="save"&gt;Save&lt;/button&gt;
-			&lt;/div&gt;
-		&lt;/div&gt;
-	&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="tablebody"&gt;
-	&lt;div class="tablerow"&gt;
-		&lt;div class="tablecell"&gt;{{cowboy}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{birth}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{country}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{sheriff}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{wanted}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{startduty}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{endduty}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{arrested}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{allies}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;{{riding}}&lt;/div&gt;
-		&lt;div class="tablecell"&gt;&lt;button class="btn btn-outline-warning btn-sm btn-block" cowboysview="delete"&gt;Delete&lt;/button&gt;&lt;/div&gt;
-	&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="tablefoot"&gt;
-	&lt;div class="tablerow"&gt;
-		&lt;div class="tablecell"&gt;
-			&lt;div class="btn-group" role="group"&gt;
-				&lt;button class="btn btn-outline-success btn-sm" cowboysview="first"&gt;&lt;<&lt;/button&gt; 
-				&lt;button class="btn btn-outline-primary btn-sm" cowboysview="prev"&gt;<<&lt;/button&gt;
-				&lt;input type="text" class="form-control" style="width: 60px; text-align: center;" cowboysview="page"&gt;
-				&lt;button class="btn btn-outline-primary btn-sm" cowboysview="next"&gt;>;&lt;/button&gt; 
-				&lt;button class="btn btn-outline-success btn-sm" cowboysview="last"&gt;>>&lt;/button&gt;
-			&lt;/div&gt;
-		&lt;/div&gt;
-	&lt;/div&gt;
-	&lt;/div&gt;
-&lt;/div&gt;
-  	</code></pre>
-  </div>
-   <div class="tab-pane fade" id="cssdiv" role="tabpanel" aria-labelledby="home-tab">
-   	<pre><code class="css">
-	.tablehead {
-		display: table-header-group;
-	}
-
-	.tablehead .tablecell, .tablefoot .tablecell {
-		font-weight: bold;
-		display: table-cell;
-		padding: 3px 10px 3px 10px;
-		white-space: nowrap;
-	}
-
-	.tablefoot {
-		display: table-footer-group;
-	}
-
-	.tablebody {
-		display: table-row-group;
-	}
-
-	.tablerow {
-		display: table-row;
-	}
-
-	.tablebody .tablecell {
-		display: table-cell;
-		padding: 3px 10px 3px 10px;
-	}
-</code></pre>
-  </div>
-  <div class="tab-pane fade" id="viewcontrol" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="javascript">
-import {ajvi} from 'ajvijs/abstract.js'
-import view_tpl from './../tpl/view_tpl.html'
-import cowboysEditableRules from './../mocks/cowboysrules.json'
-import tail from 'tail.datetime/js/tail.datetime.js'
-
-export class dataview extends ajvi {
-
-	constructor() {
-		super({
-			template: view_tpl
-		})		
-	}
-
-	// view store name defined in store attribute
-	cowboysview(store, element) {
-		store.fill = {
-			url: 'mocks/cowboysview.json',
-			response: 'json'
-		}
-		store.save = {
-			url: 'mocks/mysavefile',
-			response: 'json'
-		}
-		store.delete = {
-			url: 'mocks/mydeletefile',
-			response: 'json',
-			approved: this.deleteCheck
-		}
-	}
-
-	// before delete method defined in store delete approved
-	deleteCheck(element, event) {		
-		// if confirm delete row from data layer and remove view row from element
-		// then return true to process data on server side
-		return confirm('Do ou really want delete this row?')
-	}
-
-	// register field rules, check properties section for explaination
-	cowboysviewColumnRules(hub) {
-		hub(cowboysEditableRules)
-	}
-
-	// set custom tail.datetime for datetime fields filter
-	cowboysviewDateTimeFilter(el, rules) {
-		this.tail && this.tail.remove()
-		setTimeout(() => {
-			this.tail = new tail(el, { 
-				position: 'right',
-				startOpen: true,
-				dateFormat: rules.type == 'time' ? false : rules.format,
-				timeFormat: rules.type == 'date' ? false : 'HH:ii:ss'
-			})
-		}, 100)		
-	}
-
-	// inject method defined in field rule type date, used to customize date input
-	dateTimeControl(e, editable, rules) {
-		// datetime picker tail.datetime module setup
-		this.tail && this.tail.remove()
-
-		// give some time to tail.datetime contructor to avoid runtime conflicts
-		// optional depends on library type runtime you use for datetime picker
-		setTimeout(() => {
-			this.tail = new tail(el, { 
-				position: 'bottom',
-				startOpen: true,
-				dateFormat: rules.type == 'time' ? false : rules.format,
-				timeFormat: rules.type == 'date' ? false : 'HH:ii:ss',
-				dateStart: rules.min ? editable.getLimitDateTime(rules.min, 'string') : false,
-				dateEnd: rules.max ? editable.getLimitDateTime(rules.max, 'string') : false
-			})
-			this.tail.on('close', () => {
-				// check if element parent exists relative to above datetime picker removal
-				el.parentNode && editable.completeCell(el)
-			})
-			// custom modification of tail.datetime to prevent editable table arrow navigation conflict
-			el.removeEventListener('keyup', this.tail.elementKeyupFn)
-		}, 100)
-
-		// logic for close tail.datetime picker on editable table arrow navigation 
-		// when enetering cell and adding editable inputs
-		editable.closeHostedElement(el, 'tail', 'remove')
-	}
-
-}
-</code></pre>
-  </div>
-  <div class="tab-pane fade" id="fieldrules" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="json">
-{
-	"unique": "id",
-	"rules": {
-		"cowboy" : {
-			"type": "text",
-			"minlength": "3",
-			"maxlength": "9",
-			"pattern": "[a-z][A-Z]",
-			"classList": ["form-control"],
-			"filter": "true"
-		},
-		"birth": {
-			"type": "date",
-			"inject": "dateTimeControl",
-			"format": "dd/mm/YYYY",
-			"classList": ["form-control"],
-			"filter": "true",
-			"inject": "dateTimeControl"
-		},
-		"country": {
-			"type": "text",
-			"minlength": "3",
-			"maxlength": "9",
-			"pattern": "[a-z]",
-			"classList": ["form-control"],
-			"filter": "true"
-		},
-		"sheriff": {
-			"type": "list",
-			"items": {
-				"1": "&amp;#x2714;", // &#x2714;
-				"2": "&amp;#x274C;" // &#x274C;
-			},
-			"classList": ["custom-select"],
-			"inject": "buildSelect",
-			"filter": "true"
-		},
-		"wanted": {
-			"type": "checkbox",
-			"filter": "true"
-		},
-		"startduty": {
-			"type": "date",
-			"min": "1977-09-01",
-			"max": "endduty",
-			"inject": "dateTimeControl",
-			"format": "dd/mm/YYYY",
-			"classList": ["form-control"],
-			"filter": "true"
-		},
-		"endduty": {
-			"type": "date",
-			"min": "1977-09-01",
-			"max": "startduty",
-			"inject": "dateTimeControl",
-			"format": "dd/mm/YYYY",
-			"classList": ["form-control"],
-			"filter": "true"
-		},
-		"arrested": {
-			"type": "number",
-			"min": "1",
-			"max": "6000",
-			"classList": ["form-control"],
-			"filter": "true"
-		},
-		"allies": {
-			"type": "text",
-			"minlength": "3",
-			"maxlength": "10",
-			"pattern": "[a-z][A-Z]",
-			"classList": ["form-control"],
-			"filter": "true"
-		},
-		"riding": {
-			"type": "progressbar",
-			"text": "true",
-			"border": "false",
-			"textcolor": "beige",
-			"bgcolor": "beige",
-			"percentbgcolor": "purple",
-			"width": "100px",
-			"classList": ["form-control"],
-			"filter": "true"
-		}
-	}
-}
-
-</code></pre>
-  </div>
-  <div class="tab-pane fade" id="viewdata" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="json">
-[{
-	"id": "1",
-	"cowboy": "John Wayne",
-	"birth": "1907-05-26",
-	"country": "Iowa",
-	"sheriff": "1",
-	"wanted": "false",
-	"startduty": "1920-01-01",
-	"endduty": "1921-03-01",
-	"arrested": "167",
-	"allies": "Sad Owl",
-	"riding": "20"
-},{
-	"id": "2",
-	"cowboy": "Clint Eastwood",
-	"birth": "1930-05-31",
-	"country": "California",
-	"sheriff": "1",
-	"wanted": "false",
-	"startduty": "1940-01-21",
-	"endduty": "1941-05-21",
-	"arrested": "92",
-	"allies": "Wild Horse",
-	"riding": "80"
-},{
-	"id": "3",
-	"cowboy": "Gary Cooper",
-	"birth": "1901-05-07",
-	"country": "Montana",
-	"sheriff": "2",
-	"wanted": "false",
-	"startduty": "1920-01-01",
-	"endduty": "1921-03-04",
-	"arrested": "7",
-	"allies": "Tall Bear",
-	"riding": "30"
-},
-...
-]
-</code></pre>
-</div>
-</div></div>
-This example shows how to create a view programmatically. We use data and column rules as above example.<br><br>
-<view myview></view>
-<br><br>
-	<div class="row"><div class="col-md-12">
-<br><br>
-<ul class="nav nav-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#viewtag" role="tab" aria-controls="tabletag" aria-selected="true">Template</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#viewcontrolp" role="tab" aria-controls="viewcontrol" aria-selected="false">Control</a>
-  </li>
-</ul>
-<div class="tab-content row" id="myTabContent">
-  <div class="tab-pane fade show active" id="viewtag" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="html">
-	&lt;view myview&gt;&lt;/view&gt;
-  	</code></pre>
-  </div>
-  <div class="tab-pane fade" id="viewcontrolp" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="javascript">
-import {ajvi} from 'ajvijs/abstract.js'
-import view_tpl from './../tpl/view_tpl.html'
-import cowboysEditableRules from './../mocks/cowboysrules.json'
-import tail from 'tail.datetime/js/tail.datetime.js'
-
-export class dataview extends ajvi {
-
-	constructor() {
-		super({
-			template: view_tpl
-		})	
-
-		// give some time to loader to avoid runtime conflicts
-		setTimeout(this.myview, 100)	
-	}
-
-	// create table view
-	myview() {
-		let view = {
-			container: 'myview', // [mandatory string] attribute name, element object or id
-			output: 'table', // [mandatory string (table|div)] the output can be empty attribute like in example, element object or element id
-			store: 'cowboysview', // [mandatory string]
-			targetstore: '', // [optional string] cooma separated string if more targetstores
-			datakey: ['cowboy', 'birth', 'country', 'sheriff', 'wanted', 'startduty', 'endduty', 'arrested', 'allies', 'riding'], // [mandatory array]
-			autoload: true, // [optional boolean]
-			paginate: 4, // [optional integer]
-			editable: true, // [optional boolean]
-			linenumber: true, // [optional boolean]
-			classList: ['table', 'table-condensed', 'table-striped'], // [optional array]
-			header: ['Cowboy', 'Birth', 'Country', 'Sheriff', 'Wanted', 'Start duty', 'End duty', 'Arrested', 'Allies', 'Riding'], // [optional array]
-			footer: ['Cowboy', 'Birth', 'Country', 'Sheriff', 'Wanted', 'Start duty', 'End duty', 'Arrested', 'Allies', 'Riding'], // [optional array]
-			actions: ['add', 'save', 'delete'], // [optional array]			
-		}
-		this.createView(view)
-	}
-
-	// view store name defined in store property (class method example)
-	cowboysview(store, element) {
-		store.fill = {
-			url: 'mocks/cowboysview.json',
-			response: 'json'
-		}
-		store.save = {
-			url: 'mocks/mysavefile',
-			response: 'json'
-		}
-		store.delete = {
-			url: 'mocks/mydeletefile',
-			response: 'json',
-			approved: this.deleteCheck
-		}
-	}
-
-	// before delete method defined in store delete approved
-	deleteCheck(element, event) {		
-		// if confirm delete row from data layer and remove view row from element
-		// then return true to process data on server side
-		return confirm('Do ou really want delete this row?')
-	}
-
-	// register field rules, check properties section for explaination
-	cowboysviewColumnRules(hub) {
-		hub(cowboysEditableRules)
-	}
-
-	// set custom tail.datetime for datetime fields filter
-	cowboysviewDateTimeFilter(el, rules) {
-		this.tail && this.tail.remove()
-		setTimeout(() => {
-			this.tail = new tail(el, { 
-				position: 'right',
-				startOpen: true,
-				dateFormat: rules.type == 'time' ? false : rules.format,
-				timeFormat: rules.type == 'date' ? false : 'HH:ii:ss'
-			})
-		}, 100)		
-	}
-
-	// inject method defined in field rule type date, used to customize date input
-	dateTimeControl(e, editable, rules) {
-		// datetime picker tail.datetime module setup
-		this.tail && this.tail.remove()
-
-		// give some time to tail.datetime contructor to avoid runtime conflicts
-		// optional depends on library type runtime you use for datetime picker
-		setTimeout(() => {
-			this.tail = new tail(el, { 
-				position: 'bottom',
-				startOpen: true,
-				dateFormat: rules.type == 'time' ? false : rules.format,
-				timeFormat: rules.type == 'date' ? false : 'HH:ii:ss',
-				dateStart: rules.min ? editable.getLimitDateTime(rules.min, 'string') : false,
-				dateEnd: rules.max ? editable.getLimitDateTime(rules.max, 'string') : false
-			})
-			this.tail.on('close', () => {
-				// check if element parent exists relative to above datetime picker removal
-				el.parentNode && editable.completeCell(el)
-			})
-			// custom modification of tail.datetime to prevent editable table arrow navigation conflict
-			el.removeEventListener('keyup', this.tail.elementKeyupFn)
-		}, 100)
-
-		// logic for close tail.datetime picker on editable table arrow navigation 
-		// when enetering cell and adding editable inputs
-		editable.closeHostedElement(el, 'tail', 'remove')
-	}
-
-}
-</code></pre>
-  </div>
-</div></div>
-</div>
-</div></div>
-This example shows how to create a list programmatically. We use store data as above example.<br><br>
-<div class="row"><div class="col-md-3">
-<list mylist></list></div></div>
-	<div class="row"><div class="col-md-12">
-<br><br>
-<ul class="nav nav-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#listtag" role="tab" aria-controls="tabletag" aria-selected="true">Template</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="contact-tab" data-toggle="tab" href="#listcontrolp" role="tab" aria-controls="viewcontrol" aria-selected="false">Control</a>
-  </li>
-</ul>
-<div class="tab-content row" id="myTabContent">
-  <div class="tab-pane fade show active" id="listtag" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="html">
-	&lt;list mylist&gt;&lt;/list&gt;
-  	</code></pre>
-  </div>
-  <div class="tab-pane fade" id="listcontrolp" role="tabpanel" aria-labelledby="home-tab">
-  	<pre><code class="javascript">
-import {ajvi} from 'ajvijs/abstract.js'
-import list_tpl from './../tpl/list_tpl.html'
-
-export class listview extends ajvi {
-
-	constructor() {
-		super({
-			template: view_tpl
-		})	
-
-		// give some time to loader to avoid runtime conflicts
-		setTimeout(this.mylist, 100)	
-	}
-
-	// create list view
-	mylist() {
-
-		// list settings
-		let list = {
-			container: 'mylist', // [mandatory string] attribute name, element object or id
-			output: 'ul', // [mandatory string (ul|ol|select)] the output can be empty attribute like in example, element object or element id
-			store: 'cowboyslist', // [mandatory string]
-			datakey: 'cowboy', // [mandatory string]
-			autoload: true|false, // [optional boolean]
-			classList: ['list-group'], // [optional array]
-			placeholder: 'Cowboy', // [optional string]
-			placeholderclasses: ['list-group-item-secondary'], // [optional array]
-			itemclasses: ['list-group-item'], // [optional array]
-			activeclasses: ['active'], // [optional array]			
-		}
-
-		// list store name defined in store property (inside method store definition example)
-		// must be defined before list constructor
-		this.cowboyslist = (store, element) => {
-			store.fill = {
-				url: 'mocks/cowboysview.json',
-				response: 'json'
-			}
-		}
-
-		// if autoload is true then
-		this.createList(list)
-
-		// or load if autoload is false or not defined
-		let mylist = this.createList(list)		
-		mylist.load()
-	}
-
-}
-</code></pre>
-  </div>
-</div></div>
-<br><br>
+	}</code></pre>
