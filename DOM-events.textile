@@ -1,4 +1,3 @@
-<h2>DOM Events</h2>
 		<div><br><b>DOM event list</b><br><br>Bellow is a complete DOM event list used by the framework.</div><br>
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
