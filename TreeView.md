@@ -15,7 +15,7 @@ this.TreeView({
     imgstatic: ['folderopen.png', 'folderclose.png']
 })
 			
-this.mytree.view.At('mytree')
+this.mytree.view.At('tagname|id|DOMelement')
 ```
 
 with store method defined as property value with mandatory <b>passthrough</b> property set to true for above example.
@@ -51,7 +51,7 @@ export class treeview extends ajvi {
                 imgstatic: ['folderopen.png', 'folderclose.png']
            })
 			
-           this.mytree.view.At('mytree')	
+           this.mytree.view.At('tagname|id|DOMelement')	
         }
 
         mytree(store) {
