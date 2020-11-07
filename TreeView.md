@@ -6,7 +6,7 @@ this.TreeView({
     name: 'mytree',
     cross: true,
     lines: true,
-    store: 'mytree',
+    store: 'mytreestore',
     checkboxes: true,
     editable: true,
     draggable: true,
@@ -21,7 +21,7 @@ this.mytree.view.At('mytree')
 with store method defined as property value with mandatory <b>passthrough</b> property set to true for above example.
 
 ```javascript
-mytree(store) {
+mytreestore(store) {
     store.fill = {
         url: 'mocks/cowboystree.json',
 	response: 'json',
