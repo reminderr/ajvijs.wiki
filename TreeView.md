@@ -12,7 +12,7 @@ this.TreeView({
     draggable: true,
     expanded: true,
     imgpath: 'assets/tree/',
-    imgstatic: ['fo.png', 'fc.png']
+    imgstatic: ['foldreopen.png', 'folderclose.png']
 })
 			
 this.mytree.view.At('mytree')</code></pre>
