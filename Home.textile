@@ -1,6 +1,6 @@
 <h2>Introduction</h2>
 		<div><br><b>Requirements</b><br><br>First we have to install some staff to make it work.<br>Use Git Bash and navigate to your project directory.<br>Be sure you have the <b>package.json</b> file like bellow.<br><br></div>
-		<pre><code class="json">
+```json
 {
   "name": "myapp",
   "version": "1.0.0",
@@ -20,10 +20,11 @@
     "webpack-dev-server": "^3.11.0"
   }
 }
-		</code></pre><br><br>Then write in Git Bash <b>npm install</b>. You shoud see node_modules folder installed in your project folder and <b>ajvijs</b> folder inside.
+```
+<br><br>Then write in Git Bash <b>npm install</b>. You shoud see node_modules folder installed in your project folder and <b>ajvijs</b> folder inside.
 		<div><br><b>Webpack module configuration</b><br><br>Set <b>webpack-config.js</b> as bellow. Target <b>proxy</b> to where you have access to PHP or other backend scripts.</div>
 		<br>
-		<pre><code class="json">
+```json
 module.exports = {
   entry: "./src/index.js",
   module: {
@@ -51,9 +52,9 @@ module.exports = {
     publicPath: '/',
   },
 };
-		</code></pre>
+```
 		<div><br><b>Application root tree.</b><br><br>Configure your application root tree as bellow for best practice.</div>
-		<pre><code class="txt">
+```
 	Myapp
 	  |-src
 	    |-output.js
@@ -67,20 +68,21 @@ module.exports = {
 	  webpack-config.js
 	  package.json
 	  ...
-	    </code></pre>
+```
 		<div><br><b>Example writing component</b><br><br>Let start the journey with Hello AjviJS component.<br><br>
 			For Webpack import html or other plain files use raw-loader or html-loader<br><br>tpl/hellotpl.html</div>
-		<pre><code class="html">
-	&lt;div&gt;Hello AjviJS&lt;/div&gt;
-		</code></pre><br>If import outside the Webpack enviorment we must use <b>export default ``</b> and the file extension must be <b>.js</b>
+```html
+	<div>Hello AjviJS</div>
+```
+<br>If import outside the Webpack enviorment we must use <b>export default ``</b> and the file extension must be <b>.js</b>
 		<br><br>tpl/hellotpl.js</div>
-		<pre><code class="html">
+```javascript
 	export default `
-		&lt;div&gt;Hello AjviJS&lt;/div&gt;
+		<div>Hello AjviJS</div>
 	`
-		</code></pre>
+```
 		<div><br>src/hellocmp.js</div>
-		<pre><code class="javascript">
+```javascript
 // Required import for component class extension.
 import {elements} from 'ajvijs/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
@@ -106,28 +108,28 @@ import hellotpl from './../tpl/hellotpl.js'
 		// ...
 
 	}
-		</code></pre>
+```
 		<div><br>src/output.js</div>
-		<pre><code class="javascript">
+```javascript
 import {hellocmp} from './hellocmp.js'
 
 	let myapp = new hellocmp
 
 	myapp.init()
-		</code></pre>
+```
 		<div><br>index.html</div>
-		<pre><code class="javascript">
-	&lt;!doctype html&gt;
-	&lt;html&gt;
-	  &lt;head&gt;
-	    &lt;title>My app&lt;/title&gt;
-	    &lt;script src="main.js"&gt;&lt;/script&gt;
-	  &lt;/head&gt;
-	  &lt;body&gt;&lt;/body&gt;
-	&lt;/html&gt;
-		</code></pre>
+```html
+	<!doctype html>
+	<html>
+	  <head>
+	    <title>My app</title>
+	    <script src="main.js"></script>
+	  </head>
+	 <body></body>
+	</html>
+```
 		<div><br><b>Run application</b><br><br>Use Bash and navigate to Myapp folder and start application.</div>
-		<pre><code class="bash">
+```bash
 	npm run start:dev
-		</code></pre>
+```
 		<div><b>If everything is Ok you can see Hello AjviJS on http://localhost:8080.</b></div><br><br>
