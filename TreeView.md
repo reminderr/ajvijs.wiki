@@ -15,7 +15,8 @@ this.TreeView({
     imgstatic: ['foldreopen.png', 'folderclose.png']
 })
 			
-this.mytree.view.At('mytree')```
+this.mytree.view.At('mytree')
+```
 
 and the second way is by defining view in template like:
 
