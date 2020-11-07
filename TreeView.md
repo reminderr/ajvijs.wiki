@@ -30,14 +30,13 @@ mytreestore(store) {
 }
 ```
 The full code of first example:
-
-
 ```javascript
 import {ajvi} from 'ajvijs/abstract.js'
 
 export class treeview extends ajvi { 
 
 	constructor() {
+            super()
 	    this.TreeView({
                 name: 'mytree',
                 cross: true,
