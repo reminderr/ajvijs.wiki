@@ -37,6 +37,7 @@ export class treeview extends ajvi {
 
 	constructor() {
             super()
+
 	    this.TreeView({
                 name: 'mytree',
                 cross: true,
