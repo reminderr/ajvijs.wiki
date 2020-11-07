@@ -1005,12 +1005,12 @@ store.getResponseType(storeType)
 ```javascript
 let storeType = 'fill'
 
-	let params = {
-		id: 123,
-		...
-	}
+let params = {
+    id: 123,
+    ...
+}
 
-	store.setParams(storeType, params)
+store.setParams(storeType, params)
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
@@ -1051,11 +1051,11 @@ store.getParams(storeType)
 ```javascript
 let storeType = 'save'
 
-	let param = {
-		id: 123
-	}
+let param = {
+   id: 123
+}
 
-	store.addParam(storeType, param)
+store.addParam(storeType, param)
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
@@ -1099,12 +1099,12 @@ store.removeParam(storeType, param)
 ```javascript
 let storeType = 'delete'
 
-	let events = {
-		loadend: e => {},
-		...
-	}
+let events = {
+   loadend: e => {},
+   ...
+}
 
-	store.setEvents(storeType, events)
+store.setEvents(storeType, events)
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
@@ -1145,11 +1145,11 @@ store.getEvents(storeType)
 ```javascript
 let storeType = 'save'
 
-	let event = {
-		loadstart: e => {}
-	}
+let event = {
+    loadstart: e => {}
+}
 
-	store.addEvent(storeType, event)
+store.addEvent(storeType, event)
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
@@ -1172,9 +1172,9 @@ let storeType = 'save'
 ```javascript
 let storeType = 'save'
 
-	let event = 'loadstart'
+let event = 'loadstart'
 
-	store.removeEvent(storeType, event)			
+store.removeEvent(storeType, event)			
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
