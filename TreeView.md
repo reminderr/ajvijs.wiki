@@ -30,7 +30,7 @@ mytreestore(store) {
 }
 ```
 
-and the second way is by defining view in template and save template as <b>layout_tpl.html</b>. 
+and the second way is by defining view in template and save template as <b>treeview_tpl.html</b>. 
 The <b>autoload</b> attribute is mandatory for the bellow example.
 
 ```html
