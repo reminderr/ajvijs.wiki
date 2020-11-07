@@ -49,9 +49,14 @@ export class treeview extends ajvi {
                 expanded: true,
                 imgpath: 'assets/tree/',
                 imgstatic: ['folderopen.png', 'folderclose.png']
+           }, {
+                treeOnLoad: this.treeOnLoad,
+                itemOnSelect: this.itemOnSelect
+                // and so on with all events
            })
 			
            this.mytree.view.At('tagname|id|DOMelement')	
+           
         }
 
         mytree(store) {
@@ -60,6 +65,14 @@ export class treeview extends ajvi {
 	        response: 'json',
                 passthrough: true
             }
+        }
+
+        treeOnLoad(store) {
+            // do something onload
+        }
+
+        itemOnSelect(id, store) {
+            // do something with serlected id or treeview store data
         }
 
 }
@@ -104,8 +117,22 @@ export class treeview extends ajvi {
         mytree(store) {
             store.fill = {
                 url: 'mocks/cowboystree.json',
-	        response: 'json'
+	        response: 'json',
+                events: {
+                    loadend: e => {
+                         store.domhub.tree.treeOnLoad = this.treeOnLoad
+                         store.domhub.tree.itemOnSelect = this.itemOnSelect
+                    }
+                }
             }
+        }
+
+        treeOnLoad(store) {
+            // do something onload
+        }
+
+        itemOnSelect(id, store) {
+            // do something with serlected id or treeview store data
         }
 
 }
