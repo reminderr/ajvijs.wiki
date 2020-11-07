@@ -29,6 +29,41 @@ mytreestore(store) {
     }
 }
 ```
+The full code of first example:
+
+
+```javascript
+import {ajvi} from 'ajvijs/abstract.js'
+
+export class treeview extends ajvi { 
+
+	constructor() {
+	    this.TreeView({
+                name: 'mytree',
+                cross: true,
+                lines: true,
+                store: 'mytreestore',
+                checkboxes: true,
+                editable: true,
+                draggable: true,
+                expanded: true,
+                imgpath: 'assets/tree/',
+                imgstatic: ['folderopen.png', 'folderclose.png']
+           })
+			
+           this.mytree.view.At('mytree')	
+        }
+
+        mytree(store) {
+            store.fill = {
+                url: 'mocks/cowboystree.json',
+	        response: 'json',
+                passthrough: true
+            }
+        }
+
+}
+```
 
 and the second way is by defining view in template and save template as <b>treeview_tpl.html</b>. 
 The <b>autoload</b> attribute is mandatory for the bellow example.
