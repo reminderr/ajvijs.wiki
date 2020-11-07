@@ -1,10 +1,10 @@
 		<div><br><b>DOM methods</b><br><br>Methods available for component scope.</div><br>
 ```javascript
-    component_scope.View({
-        name: 'myview',
-	store: 'mystore',
-	then: 'mycallback'
-    })
+component_scope.View({
+    name: 'myview',
+    store: 'mystore',
+    then: 'mycallback'
+})
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
