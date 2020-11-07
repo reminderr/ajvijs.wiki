@@ -63,7 +63,7 @@
 			</tbody>
 		</table>
 		</code></pre>
-		<div><br><b>Event definition in template</b><br><br>The event format has to be event:method formated pair listed by comma.<br>Then add class methods with defined event method name like bellow.<br>
+		<div><br><b>Event definition in template</b><br><br>The event format has to be <b>event:method</b> formated pair listed by comma.<br>Then add class methods with defined event method name like bellow.<br>
 			The method called pass the element caller and the event as parameters. If the event has a before instance or is an after event instance then third parameter is passed as the result of the prior function.
 			<br><br>
 		When the button is clicked the beforeclick event triggers. When the beforeclick event is done then the click event unsets the beforeclick event.<br>
@@ -71,64 +71,65 @@
 		The before event pass data if returned something to current event and current event pass data if return to after event.<br>
 		The current event can be stoped if before event return false, and the after event cn be stopped if the current event returns false.
 		<br><br>tpl/hellotpl.html</div>		
-		<pre><code class="html">
-	<button events="beforeclick: myBeforeClickMethod, click: myClickMethod">Hello AjviJS</button>
-		</code></pre>
+```html
+<button events="beforeclick: myBeforeClickMethod, click: myClickMethod">Hello AjviJS</button>
+```
 		<div><br>src/hellocmp.js</div>
-		<pre><code class="javascript">	
-	// src/hellocmp.js
-	// Required import for component class extension.
-	import {ajvi} from 'ajvijs/abstract.js'
-	// Optional template import. Note there are no brackets when importing markup templates.
-	import hellotpl from './../tpl/hellotpl.html'
+```javascript
+// src/hellocmp.js
+// Required import for component class extension.
+import {ajvi} from 'ajvijs/abstract.js'
+// Optional template import. Note there are no brackets when importing markup templates.
+import hellotpl from './../tpl/hellotpl.html'
 
-	export class hellocmp extends ajvi {
+export class hellocmp extends ajvi {
 
-		constructor() {
-			// Call super constructor and register template for the component.
-			super({
-				template: hellotpl
-			})	
-		}
+    constructor() {
+        // Call super constructor and register template for the component.
+        super({
+            template: hellotpl
+	})	
+    }
 
-		/**
-		* @desc My before click method
-		* @param (object) element - Event hosted element
-		* @param (object) event - Triggered event
-		*/
-		myBeforeClickMethod(element, event) {
-			// do something
-			// ...
+    /**
+    * @desc My before click method
+    * @param (object) element - Event hosted element
+    * @param (object) event - Triggered event
+    */
+    myBeforeClickMethod(element, event) {
+        // do something
+        // ...
 
-			alert(element.innerHTML)
-		}
+	alert(element.innerHTML)
+    }
 
-			/**
-		* @desc My click method
-		* @param (object) element - Event hosted element
-		* @param (object) event - Triggered event
-		* @param (mixed) data - Data if the before click event returns something
-		*/
-		myClickMethod(element, event, data) {
-			// do something
-			// ...
+    /**
+    * @desc My click method
+    * @param (object) element - Event hosted element
+    * @param (object) event - Triggered event
+    * @param (mixed) data - Data if the before click event returns something
+    */
+    myClickMethod(element, event, data) {
+        // do something
+	// ...
 
-			// Unset beforeclick event from element
-			this.unsetEvent(element, 'beforeclick')
-		}
+	// Unset beforeclick event from element
+	this.unsetEvent(element, 'beforeclick')
+    }
 
-	}
-		</code></pre><br><br>
+}
+```
+<br><br>
 		When the event is assigned programmatically to an element object then the parameters passed to the method are the object scope, so you dont have to bind <b>this</b> to the method, the element object caller, the event itself and data as forth parameter in case the event has a predecessor.
 		<br><br>
-		<pre><code class="javascript">
-	//...
+```javascript
+    //...
 
-	this.setEvent(myElement, 'mousedown', this.myMethod)
+    this.setEvent(myElement, 'mousedown', this.myMethod)
 
-	// no need to bind scope like this.setEvent(myElement, 'mousedown', this.myMethod.bind(this))
-	// scope parameter is the current class scope
-	//...
+    // no need to bind scope like this.setEvent(myElement, 'mousedown', this.myMethod.bind(this))
+    // scope parameter is the current class sco 
+    //...
 
-	myMethod(scope, element, event[, data])	
-		</code></pre><br><br>
+    myMethod(scope, element, event[, data])	
+``
