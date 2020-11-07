@@ -21,7 +21,10 @@ this.mytree.view.At('mytree')
 and the second way is by defining view in template like:
 
 ```javascript
-<div data-type="tree" store="mytree" imgpath="assets/tree/" imgstatic="fo.png,fc.png" arrows lines autoload editable draggable expanded checkboxes></div>
+<div data-type="tree" 
+     store="mytree" 
+     imgpath="assets/tree/" 
+     imgstatic="folderopen.png,folderclose.png" arrows lines autoload editable draggable expanded checkboxes></div>
 ```
 
 In both cases the store name method has to be present into the class.
