@@ -12,7 +12,7 @@ this.TreeView({
     draggable: true,
     expanded: true,
     imgpath: 'assets/tree/',
-    imgstatic: ['foldreopen.png', 'folderclose.png']
+    imgstatic: ['folderopen.png', 'folderclose.png']
 })
 			
 this.mytree.view.At('mytree')
@@ -20,24 +20,24 @@ this.mytree.view.At('mytree')
 
 and the second way is by defining view in template like:
 
-<pre><code>
+```javascript
 <div data-type="tree" store="mytree" imgpath="assets/tree/" imgstatic="fo.png,fc.png" arrows lines autoload editable draggable expanded checkboxes></div>
-</code></pre>
+```
 
 In both cases the store name method has to be present into the class.
 
-<pre><code>
+```javascript
 mytree(store) {
     store.fill = {
         url: 'mocks/cowboystree.json',
 	response: 'json'
     }
 }
-</code></pre>
+```
 
 When the TreeView is constructed programmatically then the <b>passthrough</b> property must be defined like:
 
-<pre><code>
+```javascript
 mytree(store) {
     store.fill = {
         url: 'mocks/cowboystree.json',
@@ -45,4 +45,4 @@ mytree(store) {
         passthrough: true
     }
 }
-</code></pre>
+```
