@@ -358,7 +358,7 @@ store.delete = {
 		</table><br><br>
 		<h2>Store field rule properties</h2>
 		<div><br>
-			For complete esage and live examples see under <b>Stores</b>.
+			For complete usage and live examples see under <b>README</b>.
 		<br><br><b>Key type TEXT</b></div><br>
 ```json
 {
