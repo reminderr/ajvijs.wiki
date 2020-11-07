@@ -1,10 +1,11 @@
 		<div><br><b>DOM methods</b><br><br>Methods available for component scope.</div><br>
-		<pre><code class="javascript">  component_scope.View({
-			name: 'myview',
-			store: 'mystore',
-			then: 'mycallback'
-		})
-		</code></pre>
+```javascript
+    component_scope.View({
+        name: 'myview',
+	store: 'mystore',
+	then: 'mycallback'
+    })
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Create component view</td>
@@ -31,7 +32,9 @@
 					<th >Returned value</th><td>DOM object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Scope()</code></pre>
+```javascript
+DOMElement.Scope()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get current DOM object view scope</td>
@@ -40,7 +43,9 @@
 					<th >Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-<pre><code class="javascript">  DOMElement.State()</code></pre>
+```javascript
+DOMElement.State()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get or set element view state</td>
@@ -55,7 +60,9 @@
 					<th >Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Id()</code></pre>
+```javascript
+DOMElement.Id()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Set or get element id</td>
@@ -70,7 +77,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Html()</code></pre>
+```javascript
+DOMElement.Html()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Set or get element inner html</td>
@@ -85,7 +94,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Style()</code></pre>
+```javascript
+DOMElement.Style()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Set or get element style</td>
@@ -100,7 +111,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Css()</code></pre>
+```javascript
+DOMElement.Css()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Set or get element CSS class</td>
@@ -115,7 +128,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.CssContain()</code></pre>
+```javascript
+DOMElement.CssContain()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Check if element CSS class name exists</td>
@@ -130,7 +145,9 @@
 					<th>Returned value</th><td>boolean</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.CssRemove()</code></pre>
+```javascript
+DOMElement.CssRemove()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Remove element class name</td>
@@ -145,7 +162,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.HasEvent()</code></pre>
+```javascript
+DOMElement.HasEvent()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get element event</td>
@@ -160,7 +179,9 @@
 					<th>Returned value</th><td>boolean</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.SetEvent()</code></pre>
+```javascript
+DOMElement.SetEvent()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Set element event</td>
@@ -178,7 +199,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.UnsetEvent()</code></pre>
+```javascript
+DOMElement.UnsetEvent()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Unset element event</td>
@@ -193,7 +216,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.OverwriteEvent()</code></pre>
+```javascript
+DOMElement.OverwriteEvent()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Uverwrite element event</td>
@@ -211,7 +236,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Store()</code></pre>
+```javascript
+DOMElement.Store()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Set or get element store object</td>
@@ -226,7 +253,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Selector()</code></pre>
+```javascript
+DOMElement.Selector()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get current DOM object view scope</td>
@@ -241,7 +270,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.At()</code></pre>
+```javascript
+DOMElement.At()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Append element to parent</td>
@@ -256,7 +287,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.AtFirst()</code></pre>
+```javascript
+DOMElement.AtFirst()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Append element to parent as first child</td>
@@ -271,7 +304,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.AtLast()</code></pre>
+```javascript
+DOMElement.AtLast()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Append element to parent as last child</td>
@@ -286,7 +321,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.AtBeforeStart()</code></pre>
+```javascript
+DOMElement.AtBeforeStart()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Prepend element to referenced element</td>
@@ -301,7 +338,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.AtAfterEnd()</code></pre>
+```javascript
+DOMElement.AtAfterEnd()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Append element after referenced element</td>
@@ -316,7 +355,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Before()</code></pre>
+```javascript
+DOMElement.Before()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Append element before referenced element</td>
@@ -331,7 +372,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Replace()</code></pre>
+```javascript
+DOMElement.Replace()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Replace with referenced element</td>
@@ -346,7 +389,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Parent()</code></pre>
+```javascript
+DOMElement.Parent()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get parent element</td>
@@ -355,7 +400,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Childrens()</code></pre>
+```javascript
+DOMElement.Childrens()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get element childrens</td>
@@ -364,7 +411,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Prev()</code></pre>
+```javascript
+DOMElement.Prev()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get element previous sibling</td>
@@ -373,7 +422,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Next()</code></pre>
+```javascript
+DOMElement.Next()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get element next sibling</td>
@@ -382,7 +433,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  DOMElement.Wrap()</code></pre>
+```javascript
+DOMElement.Wrap()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Wrap element with DOM object container</td>
@@ -397,8 +450,9 @@
 					<th>Returned value</th><td>object</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  component_scope.init()
-		</code></pre>
+```javascript
+component_scope.init()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Render application layout</td>
@@ -407,8 +461,9 @@
 					<th >Returned value</th><td>void</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript">  component_scope.getId(id)
-		</code></pre>
+```javascript
+component_scope.getId(id)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="3">Get element by ID</td>
@@ -423,8 +478,9 @@
 					<th >Returned value</th><td colspan="2">DOM element</td>
 				</tr>
 		</table><br><br>
-		<pre><code class="javascript"> component_scope.getTag(tag, element)
-		</code></pre>
+```javascript
+component_scope.getTag(tag, element)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get elements by tag name</td>
@@ -443,8 +499,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript"> component_scope.setTemplate(template)
-		</code></pre>
+```javascript
+component_scope.setTemplate(template)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set component template</td>
@@ -460,8 +517,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getTemplate()
-		</code></pre>
+```javascript
+component_scope.getTemplate()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td>Get component template</td>
@@ -471,8 +529,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.render(container)
-		</code></pre>
+```javascript
+component_scope.render(container)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Render DOM element into defined container</td>
@@ -488,8 +547,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getStoreByName(name)
-		</code></pre>
+```javascript
+component_scope.getStoreByName(name)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store object by store name</td>
@@ -505,8 +565,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getStoreByDOM(element)
-		</code></pre>
+```javascript
+component_scope.getStoreByDOM(element)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store object from DOM element</td>
@@ -522,8 +583,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getStoreByVar(variableName)
-		</code></pre>
+```javascript
+component_scope.getStoreByVar(variableName)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store object from variable</td>
@@ -539,8 +601,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getDataObject(element, type)
-		</code></pre>
+```javascript
+component_scope.getDataObject(element, type)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store data object from element. It is shortcut of <b>component_scope.getStoreByDOM(element).getResponse()</b></td>
@@ -559,8 +622,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getDataRow(element, target, type)
-		</code></pre>
+```javascript
+component_scope.getDataRow(element, target, type)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store object from variable</td>
@@ -582,8 +646,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.getIndexRow(element, target)
-		</code></pre>
+```javascript
+component_scope.getIndexRow(element, target)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store object from variable</td>
@@ -602,8 +667,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.'storeName'OnTarget(targetElement, targetStore)
-		</code></pre>
+```javascript
+component_scope.'storeName'OnTarget(targetElement, targetStore)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Encapsulated method before target store actions</td>
@@ -622,8 +688,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.'storeName'EditableRules(hub)
-		</code></pre>
+```javascript
+component_scope.'storeName'EditableRules(hub)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Load store fields rules if <b>editable attribute</b> is added to view</td>
@@ -639,8 +706,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.'storeName'DateTimeFilter(element, columnRules)
-		</code></pre>
+```javascript
+component_scope.'storeName'DateTimeFilter(element, columnRules)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Sets custom datetime picker for date field filters</td>
@@ -660,8 +728,9 @@
 		</table>
 		<br><br>
 		<div><br><b>Event methods</b><br><br>Methods available for component scope.</div><br>
-		<pre><code class="javascript">  component_scope.setEvent(element, event, fn)
-		</code></pre>
+```javascript
+component_scope.setEvent(element, event, fn)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Register event for element</td>
@@ -683,8 +752,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.overwriteEvent(element, event, fn)
-		</code></pre>
+```javascript
+component_scope.overwriteEvent(element, event, fn)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Overwrite event for element</td>
@@ -706,8 +776,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.unsetEvent(element, event)
-		</code></pre>
+```javascript
+component_scope.unsetEvent(element, event)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Unset event for element</td>
@@ -726,8 +797,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.hasEvent(element, event)
-		</code></pre>
+```javascript
+component_scope.hasEvent(element, event)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Check if DOM element has registered event</td>
@@ -746,8 +818,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  component_scope.restoreEvents(element)
-		</code></pre>
+```javascript
+component_scope.restoreEvents(element)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Restore default events for element, element collection or entire template</td>
@@ -764,8 +837,9 @@
 		</table>
 		<br><br>		
 		<div><br><b>Store methods</b><br><br>Methods available for component store.</div><br>
-		<pre><code class="javascript">  store.applyStoreToDOM(element, scope)
-		</code></pre>
+```javascript
+store.applyStoreToDOM(element, scope)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Register store to DOM element</td>
@@ -784,8 +858,9 @@
 				</tr>
 		</table>
 		<br><br>		
-		<pre><code class="javascript">  store.setStoreActions(element)
-		</code></pre>
+```javascript
+store.setStoreActions(element)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set store actions programmatically for selected element</td>
@@ -801,8 +876,9 @@
 				</tr>
 		</table>
 		<br><br>		
-		<pre><code class="javascript">  store.setStoreDelete(element, storeName)
-		</code></pre>
+```javascript
+store.setStoreDelete(element, storeName)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set store delete actions for selected view (table, div) element</td>
@@ -821,8 +897,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.delegateOnTarget(element, event, storeType, data)
-		</code></pre>
+```javascript
+store.delegateOnTarget(element, event, storeType, data)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Sets the event on element to affect on the fly the 'storeName'OnTarget method and perform defined actions on target store</td>
@@ -847,8 +924,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.setUri(storeType, uri)
-		</code></pre>
+```javascript
+store.setUri(storeType, uri)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set store URI</td>
@@ -867,8 +945,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.getUri(storeType)
-		</code></pre>
+```javascript
+store.getUri(storeType)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store URI</td>
@@ -884,8 +963,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.setResponseType(storeType, responseType)
-		</code></pre>
+```javascript
+store.setResponseType(storeType, responseType)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set response type json|xml|text</td>
@@ -904,8 +984,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.getResponseType(storeType)
-		</code></pre>
+```javascript
+store.getResponseType(storeType)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get response type json|xml|text</td>
@@ -921,7 +1002,8 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  let storeType = 'fill'
+```javascript
+let storeType = 'fill'
 
 	let params = {
 		id: 123,
@@ -929,7 +1011,7 @@
 	}
 
 	store.setParams(storeType, params)
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set store http request parameters. This action removes all prior parameters</td>
@@ -948,8 +1030,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.getParams(storeType)
-		</code></pre>
+```javascript
+store.getParams(storeType)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store http request parameters</td>
@@ -965,14 +1048,15 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  let storeType = 'save'
+```javascript
+let storeType = 'save'
 
 	let param = {
 		id: 123
 	}
 
 	store.addParam(storeType, param)
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Add store http request parameter. This action add a parameter to existing store parameters</td>
@@ -991,8 +1075,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.removeParam(storeType, param)
-		</code></pre>
+```javascript
+store.removeParam(storeType, param)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Remove store http request parameter</td>
@@ -1011,7 +1096,8 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  let storeType = 'delete'
+```javascript
+let storeType = 'delete'
 
 	let events = {
 		loadend: e => {},
@@ -1019,7 +1105,7 @@
 	}
 
 	store.setEvents(storeType, events)
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Add store native http request events.<br>This action removes all existing events, <b>load</b> and <b>error</b> events are reserved and cannot be overwrited</td>
@@ -1038,8 +1124,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.getEvents(storeType)
-		</code></pre>
+```javascript
+store.getEvents(storeType)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store native http request events</td>
@@ -1055,14 +1142,15 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  let storeType = 'save'
+```javascript
+let storeType = 'save'
 
 	let event = {
 		loadstart: e => {}
 	}
 
 	store.addEvent(storeType, event)
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Add store http request event.<br>This action add an event to existing store events, <b>load</b> and <b>error</b> events are reserved and cannot be overwrited</td>
@@ -1081,12 +1169,13 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  let storeType = 'save'
+```javascript
+let storeType = 'save'
 
 	let event = 'loadstart'
 
 	store.removeEvent(storeType, event)			
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Remove store http request event, <b>load</b> and <b>error</b> events are reserved and cannot be removed</td>
@@ -1105,8 +1194,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.Fill()
-		</code></pre>
+```javascript
+store.Fill()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">DOM store <b>fill async</b> action</td>
@@ -1116,8 +1206,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.fillData(data)
-		</code></pre>
+```javascript
+store.fillData(data)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Fill store from data, like imports or array object</td>
@@ -1133,8 +1224,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.Save()
-		</code></pre>
+```javascript
+store.Save()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">DOM store <b>save async</b> action</td>
@@ -1144,8 +1236,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.Delete()
-		</code></pre>
+```javascript
+store.Delete()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">DOM store <b>delete async</b> action</td>
@@ -1155,8 +1248,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.getResponse(type)
-		</code></pre>
+```javascript
+store.getResponse(type)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Get store response data</td>
@@ -1169,8 +1263,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.Add()
-		</code></pre>
+```javascript
+store.Add()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Add new row to view (table, div) element</td>
@@ -1180,8 +1275,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.paginateFirst()
-		</code></pre>
+```javascript
+store.paginateFirst()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set first page for data view in table or div element</td>
@@ -1191,8 +1287,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.paginatePrev()
-		</code></pre>
+```javascript
+store.paginatePrev()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set previous page for data view in table or div element</td>
@@ -1202,8 +1299,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.paginatePage(event)
-		</code></pre>
+```javascript
+store.paginatePage(event)
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set page typed from input for data view in table or div element</td>
@@ -1216,8 +1314,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.paginateNext()
-		</code></pre>
+```javascript
+ store.paginateNext()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set next page for data view in table or div element</td>
@@ -1227,8 +1326,9 @@
 				</tr>
 		</table>
 		<br><br>
-		<pre><code class="javascript">  store.paginateLast()
-		</code></pre>
+```javascript
+store.paginateLast()
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
 					<th >Method description</th><td colspan="2">Set last page for data view in table or div element</td>
