@@ -498,8 +498,8 @@ store.delete = {
 {
 	"type": "list",
 	"items": {
-		"1": "&amp;#x2714;", // &#x2714;
-		"2": "&amp;#x274C;" // &#x274C;
+		"1": "&amp;#x2714;",
+		"2": "&amp;#x274C;"
 	},
 	"classList": ["form-control"],
 	"filter": "true",
