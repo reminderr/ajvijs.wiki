@@ -1,18 +1,19 @@
 	<div><br>Note: We use Bootstrap integration for examples.</div><br>
 		<div><b>Table attributes</b></div><br>
-		<pre><code> <table class="table table-condensed table-striped" store="myStore" targetstore="nyTargetStore" autoload linenumber>
+```html
+<table class="table table-condensed table-striped" store="myStore" targetstore="nyTargetStore" autoload linenumber>
   	<thead>  
   	  <tr>
   	  	<th>Cowboy</th><th>Country</th><th>Revolver</th>
-	  <//tr>
-	<//thead>
+	  </tr>
+	</thead>
   	<tbody>  
   	  <tr>
   	  	<td>{{cowboy}}</td><td>{{country}}</td><td>{{revolver}}</td>
-	  <//tr>
-	<//tbody>
-  <//table>
-		</code></pre>
+	  </tr>
+	</tbody>
+  </table>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr class="info">
