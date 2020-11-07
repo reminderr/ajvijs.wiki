@@ -1,7 +1,7 @@
 There are two ways how to implement AjviJS TreeView.
 The first way is programmatically like:
 
-<pre><code clas="bg-red">
+```javascript
 this.TreeView({
     name: 'mytree',
     cross: true,
@@ -15,7 +15,7 @@ this.TreeView({
     imgstatic: ['foldreopen.png', 'folderclose.png']
 })
 			
-this.mytree.view.At('mytree')</code></pre>
+this.mytree.view.At('mytree')```
 
 and the second way is by defining view in template like:
 
