@@ -1,7 +1,7 @@
 There are two ways how to implement AjviJS TreeView.
 The first way is programmatically like:
 
-<pre><code>
+<pre><code style="color: red">
 this.TreeView({
     name: 'mytree',
     cross: true,
