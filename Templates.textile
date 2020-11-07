@@ -1,10 +1,11 @@
 		<div><br><b>Example of merging templates</b><br><br>In this case we instance the list component class into container component and render it in defined html element.<br>Since we know that list component is going to be added to another component container, we will register the hosting component scope<br>by adding scope argument to the constructor and register the scope in super constructor, so we can use the container component scope into list component if we need it.<br>Now we are going to render the list component into container component using render method.<br><br>tpl/cowboys.html</div>
-		<pre><code class="html">
+```html
 	<button events="click: addCowboyList">Cowboys</button>
 	<div id="cowboys" events="add: componentAdded"></div>
-		</code></pre><br>
+```
 		<div><br>src/cowboys.js</div>
-		<pre><code class="javascript">// Required import for component class extension.
+```javascript
+// Required import for component class extension.
 import {elements} from 'ajvijs/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
 import cowboys from './../tpl/cowboys.html'
@@ -48,17 +49,18 @@ export class cowboys extends elements {
  	}
 
 }
-		</code></pre>
+```
 		<div><br>tpl/cowboylist.html</div>
-		<pre><code class="html">
+```html
 	<ul class="list-group" id="cownboys" events="click: getCowboy">
-		<li class="list-group-item"&gt;Clint Eastwood&lt;/li>
-		<li class="list-group-item"&gt;John Wayne&lt;/li>
-		<li class="list-group-item"&gt;Gary Cooper&lt;/li>
+		<li class="list-group-item">Clint Eastwood</li>
+		<li class="list-group-item">John Wayne</li>
+		<li class="list-group-item">Gary Cooper</li>
 	</ul>
-		</code></pre>
+```
 		<div><br>src/cowboylist.js</div>
-		<pre><code class="javascript">// Required import for component class extension.
+```javascript
+// Required import for component class extension.
 import {elements} from 'ajvijs/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
 import {cowboylist} from './../tpl/cowboylist.html'
@@ -100,4 +102,4 @@ export class cowboylist extends elements {
  	}
 
 }
-		</code></pre><br><br>
+```
