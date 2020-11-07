@@ -132,4 +132,4 @@ export class hellocmp extends ajvi {
     //...
 
     myMethod(scope, element, event[, data])	
-``
+```
