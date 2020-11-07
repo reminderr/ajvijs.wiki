@@ -49,10 +49,11 @@ export class treeview extends ajvi {
                 expanded: true,
                 imgpath: 'assets/tree/',
                 imgstatic: ['folderopen.png', 'folderclose.png']
-           }, {
+                },{
+                // register event methods
                 treeOnLoad: this.treeOnLoad,
                 itemOnSelect: this.itemOnSelect
-                // and so on with all events
+                // and so on with all events you need
            })
 			
            this.mytree.view.At('tagname|id|DOMelement')	
@@ -120,8 +121,10 @@ export class treeview extends ajvi {
 	        response: 'json',
                 events: {
                     loadend: e => {
+                         // register event methods
                          store.domhub.tree.treeOnLoad = this.treeOnLoad
                          store.domhub.tree.itemOnSelect = this.itemOnSelect
+                         // and so on with all events you need
                     }
                 }
             }
