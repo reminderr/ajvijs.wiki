@@ -105,9 +105,12 @@ The cowboys store inside control class...
 		}
 	}
 ```
-or inside a class method.
+or inside a class method immediate after view programmatically declaration.
 ```javascript
 	myclassmethod() {
+
+                // define view with cowboys store property
+
 		this.cowboys = (store, element) => {
 			store.fill = {
 				url: 'mocks/cowboys.json',
