@@ -24,7 +24,7 @@
 <br><br>Then write in Git Bash <b>npm install</b>. You shoud see node_modules folder installed in your project folder and <b>ajvijs</b> folder inside.
 		<div><br><b>Webpack module configuration</b><br><br>Set <b>webpack-config.js</b> as bellow. Target <b>proxy</b> to where you have access to PHP or other backend scripts.</div>
 		<br>
-```json
+```javascript
 module.exports = {
   entry: "./src/index.js",
   module: {
