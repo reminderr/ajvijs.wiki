@@ -164,7 +164,7 @@
 					<th>autoload</th><td><i></i></td><td>Automatically load store data defined in store name method</td>
 				</tr>
 				<tr>
-					<th>targetstore</th><td><i>string</i></td><td>Trget store name. If nested compennts then component1.component2.storeName</td>
+					<th>targetstore</th><td><i>string</i></td><td>Target store name. If nested compennts then component1.component2.storeName</td>
 				</tr>		
 				<tr>
 					<th>placeholder</th><td><i>string</i></td><td>Placeholder title for the list</td>
