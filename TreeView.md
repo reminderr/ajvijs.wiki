@@ -18,27 +18,7 @@ this.TreeView({
 this.mytree.view.At('mytree')
 ```
 
-and the second way is by defining view in template like:
-
-```javascript
-<div data-type="tree" 
-     store="mytree" 
-     imgpath="assets/tree/" 
-     imgstatic="folderopen.png,folderclose.png" arrows lines autoload editable draggable expanded checkboxes></div>
-```
-
-In both cases the store name method has to be present into the class.
-
-```javascript
-mytree(store) {
-    store.fill = {
-        url: 'mocks/cowboystree.json',
-	response: 'json'
-    }
-}
-```
-
-When the TreeView is constructed programmatically then the <b>passthrough</b> property must be defined like:
+with store method defined as property value with mandatory <b>passthrough</b> property set to true for above example.
 
 ```javascript
 mytree(store) {
@@ -49,3 +29,52 @@ mytree(store) {
     }
 }
 ```
+
+and the second way is by defining view in template and save template as <b>layout_tpl.html</b>. 
+The <b>autoload</b> attribute is mandatory for the bellow example.
+
+```html
+<div data-type="tree" 
+     store="mytree" 
+     imgpath="assets/tree/" 
+     imgstatic="folderopen.png,folderclose.png" arrows lines autoload editable draggable expanded checkboxes></div>
+```
+
+and the store method name
+
+```javascript
+mytree(store) {
+    store.fill = {
+        url: 'mocks/cowboystree.json',
+	response: 'json'
+    }
+}
+```
+
+The full code of second example:
+
+
+```javascript
+import {ajvi} from 'ajvijs/abstract.js'
+import treeview_tplfrom './../tpl/treeview_tpl.html'
+
+export class treeview extends ajvi { 
+
+	constructor() {
+	    super({
+		template: treeview_tpl
+	    })	
+        }
+
+        mytree(store) {
+            store.fill = {
+                url: 'mocks/cowboystree.json',
+	        response: 'json'
+            }
+        }
+
+}
+```
+
+
+
