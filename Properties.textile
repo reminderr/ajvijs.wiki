@@ -1,4 +1,4 @@
-	<div><br>Note: We use Bootstrap integration for examples.</div><br>
+	<div><br>Note: We use Bootstrap CSS classes for examples.</div><br>
 		<div><b>Table attributes</b></div><br>
 ```html
 <table class="table table-condensed table-striped" store="myStore" targetstore="nyTargetStore" autoload linenumber>
@@ -42,7 +42,8 @@
 			</tbody>
 		</table><br>
 		<div>Bellow is the example of returned data from store.<br>
-		<pre><code class="html">  [{
+```json
+[{
 	"id": "1",
 	"cowboy": "John Wayne",
 	"country": "Texas",
@@ -58,20 +59,21 @@
 	"country": "Montana",
 	"revolver": "LeMat"
   }]
-		</code></pre>
+```
 		If target store attribute is specified then the <b>onClick</b> event is added to table row in order to load targeted DOM element store.<br>
 		The store can be used with or without <b>thead</b>, <b>tbody</b> and <b>tfoot</b> tags, just define <b>storeitem</b> attribute as store row placeholder.
 		<br><br>
 		<div><br><b>DIV layer attributes</b></div><br>
-		<pre><code class="html">  <div class="container" store="myStore" targetstore="nyTargetStore" autoload linenumber>
+```html
+<div class="container" store="myStore" targetstore="nyTargetStore" autoload linenumber>
   	<div class="row">
   	  <div class="col-dm-2">Cowboy</div><div class="col-dm-2">Country</div><div class="col-dm-2">Revolver</div>
-	<//div>
+	</div>
   	<div class="row tablebody">
   	  <div class="col-dm-2">{{cowboy}}</div><div class="col-dm-2">{{country}}</div><div class="col-dm-2">{{revolver}}</div>
-	<//div>
-  <//div>
-		</code></pre>
+	</div>
+  </div>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr class="info">
@@ -106,10 +108,11 @@
 		Div header titles can be used as footer also, just put the titles as last row of container div.
 		<br><br>
 		<div><br><b>List attributes (available for ordered and unordered lists)</b></div><br>
-		<pre><code class="html">  <ul class="list-group" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" placeholderclasses="list-group-item-primary" autoload>
-  	 <li class="list-group-item">{{cowboy}}<//li>
-  <//ul>
-		</code></pre>
+```html
+<ul class="list-group" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" placeholderclasses="list-group-item-primary" autoload>
+  	 <li class="list-group-item">{{cowboy}}</li>
+  </ul>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr class="info">
@@ -140,12 +143,13 @@
 		If target store attribute is specified then the <b>onClick</b> event is added to list item in order to load targeted DOM element store.
 		<br><br>		
 		<div><br><b>Form attributes</b></div><br>
-		<pre><code class="html">  <form store="myStore" targetstore="nyTargetStore" autoload>
+```html
+<form store="myStore" targetstore="nyTargetStore" autoload>
   	<input type="text" id="cowboy">
- 	<button myStore="save">Save<//button>
-  	<button myStore="delete">Delete<//button>
-  <//form>
-		</code></pre>
+ 	<button myStore="save">Save</button>
+  	<button myStore="delete">Delete</button>
+  </form>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr class="info">
@@ -172,10 +176,11 @@
 		NOTE: If the autoload attribute is set to true or the store is targeted by another element then the <b>input type hidden with ID attribute</b><br>is created automatically for item identifier.
 		<br><br>
 		<div><br><b>Select attributes</b></div><br>
-		<pre><code class="html">  <select class="custom-select" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" autoload>
-  	 <option>{{cowboy}}<//option>
-  <//select>
-		</code></pre>
+```html
+<select class="custom-select" store="myStore" targetstore="nyTargetStore" placeholder="Cowboys" autoload>
+  	 <option>{{cowboy}}</option>
+  </select>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr class="info">
@@ -197,9 +202,9 @@
 		If target store attribute is specified then the <b>onChange</b> event is added to list item in order to load targeted DOM element store.
 		<br><br>
 		<div><br><b>DOM event attribute</b></div>
-		<pre><code class="html">  <button events="click: myClickMethod"><//button>
-
-		</code></pre>
+```html
+<button events="click: myClickMethod"></button>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -214,7 +219,8 @@
 		</table><br><br>
 		<h2>Store properties</h2>
 		<div><br><b>Fill properties</b></div><br>
-		<pre><code class="javascript">  store.fill = {
+```javascript
+store.fill = {
 	url: 'myresponseuri.php',
 	response: 'xml',
 	headers: {
@@ -230,7 +236,7 @@
 		}
 	}
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -259,7 +265,8 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Save properties</b></div><br>
-		<pre><code class="javascript">  store.save = {
+```javascript
+store.save = {
 	url: 'mysaveuri.php',
 	response: 'json',
 	headers: {
@@ -276,7 +283,7 @@
 		}
 	}
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -305,7 +312,8 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Delete properties</b></div><br>
-		<pre><code class="javascript">  store.delete = {
+```javascript
+store.delete = {
 	url: 'mydeleteuri.php',
 	response: 'json',
 	headers: {
@@ -320,7 +328,7 @@
 		}
 	}
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -352,7 +360,8 @@
 		<div><br>
 			For complete esage and live examples see under <b>Stores</b>.
 		<br><br><b>Key type TEXT</b></div><br>
-		<pre><code class="json">  {
+```json
+{
 	"type": "text",
 	"minlength": "3",
 	"maxlength": "9",
@@ -362,7 +371,7 @@
 	"inject": "myInjectMethod",
 	"change": "myDataChangedMethod"
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -397,7 +406,8 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Key type NUMBER</b></div><br>
-		<pre><code class="json">  {
+```json
+{
 	"type": "number",
 	"min": "3",
 	"max": "9",
@@ -406,7 +416,7 @@
 	"inject": "myInjectMethod",
 	"change": "myDataChangedMethod"
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -438,7 +448,8 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Key type DATE</b></div><br>
-		<pre><code class="json">  {
+```json
+{
 	"type": "date",
 	"min": "2020-10-05",
 	"max": "someOtherDateFieldDataKey",
@@ -448,7 +459,7 @@
 	"inject": "myInjectMethod",
 	"change": "myDataChangedMethod"
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -483,7 +494,8 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Key type LIST</b></div><br>
-		<pre><code class="json">  {
+```json
+{
 	"type": "list",
 	"items": {
 		"1": "&amp;#x2714;", // &#x2714;
@@ -494,7 +506,7 @@
 	"inject": "myInjectMethod",
 	"change": "myDataChangedMethod"
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -523,11 +535,12 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Key type CHECKBOX</b></div><br>
-		<pre><code class="json">  {
+```json
+{
 	"type": "checkbox",
 	"filter": "true"
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
@@ -544,7 +557,8 @@
 			</tbody>
 		</table><br><br>
 		<div><br><b>Key type PROGRESS BAR</b></div><br>
-		<pre><code class="json">  {
+```json
+{
 	"type": "progressbar",
 	"text": "true",
 	"border": "false",
@@ -555,7 +569,7 @@
 	"classList": ["form-control"],
 	"filter": "true"
   }
-		</code></pre>
+```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 			<thead>
 				<tr>
