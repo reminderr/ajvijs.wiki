@@ -96,9 +96,12 @@ export class cowboylist extends elements {
  	*/
  	removeButtonClick(element, event) {
  		// Now we will remove the button click event to prevent adding more cowboy lists
- 		// We reffer to container component as the event remove is not possible from this component 
- 		// untill the container component scope is not registered
+ 		// The event can be removed by component scope
  		this.cowboys.unsetEvent(element, event)
+                 
+                // or by element prototype
+                element.unsetEvent(event)
+
  	}
 
 }
