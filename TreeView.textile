@@ -140,6 +140,7 @@ export class treeview extends ajvi {
 
 }
 ```
+<br><br>
 <b>TreeView properties</b>
 |Property name|Property type|Property description|
 |-------------|-------------|--------------------|
@@ -154,8 +155,7 @@ export class treeview extends ajvi {
 |editable|boolean|Make tree item editable on dblclick|
 |imgpath|string|Relative path to tree icons|
 |imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/<span/<i]]|
-
-
+<br><br>
 <b>TreeView events</b>
 |Event name|Event parameters|Event description|
 |-------------|-------------|--------------------|
@@ -166,11 +166,10 @@ export class treeview extends ajvi {
 |itemOnDragStart|id, treestore|Triggers when TreeView item drag started|
 |itemOnDragEnd|id, parentid, treestore|Triggers when treeView item dropped|
 |context|id, treestore|Triggers when TreeView item is right clicked|
-
-
+<br><br>
 <b>TreeView methods</b>
 |Method name|Method parameters|Method description|Returns|
-|-------------|-------------|--------------------|
+|-------------|-------------|--------------------|-------|
 |setItemText|id, text|Set TreeView item text|void|
 |getItemText|id|Get TreeView item text|string|
 |setItemSelected|id, trigger|Set TreeView selected item|void|
