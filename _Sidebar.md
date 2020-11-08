@@ -13,13 +13,3 @@
 ### [MVC](MVC)
 
 ### [TreeView](TreeView)	
-
-### [DataView](DataView)	
-
-### [Complex layout](Complex-layout)
-
-### [Tab](Tab)
-
-### [Accordion](Accordion)
-
-### [Card](Card)
