@@ -1,4 +1,6 @@
 Bellow is the example on how to create a simple MVC controller class.
+For live example check the link bellow
+https://codesandbox.io/s/ajvijs-simple-mvc-example-xu5o2
 
 ```javascript
 import { ajvi } from "ajvijs/abstract.js";
