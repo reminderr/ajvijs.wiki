@@ -155,7 +155,7 @@ export class treeview extends ajvi {
 |editable|boolean|Make tree item editable on dblclick|
 |imgpath|string|Relative path to tree icons|
 |imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/<span/<i]]|
-<br><br>
+
 <b>TreeView events</b>
 |Event name|Event parameters|Event description|
 |-------------|-------------|--------------------|
@@ -166,10 +166,14 @@ export class treeview extends ajvi {
 |itemOnDragStart|id, treestore|Triggers when TreeView item drag started|
 |itemOnDragEnd|id, parentid, treestore|Triggers when treeView item dropped|
 |context|id, treestore|Triggers when TreeView item is right clicked|
-<br><br>
+
 <b>TreeView methods</b>
 |Method name|Method parameters|Method description|Returns|
 |-------------|-------------|--------------------|-------|
+|cloneTree|treeviewobject|Clone existing TreeView|void|
+|setClonedEvents||Use events from cloned TreeView|void|
+|sortTree|id, direction(ASC/DESC)|Sort TreeView|void|
+|setFocus|id|Set TreeView item focus|void|
 |setItemText|id, text|Set TreeView item text|void|
 |getItemText|id|Get TreeView item text|string|
 |setItemSelected|id, trigger|Set TreeView selected item|void|
@@ -178,12 +182,32 @@ export class treeview extends ajvi {
 |setItemChecked|id, state|Set TreeView item checked/unchecked|void|
 |isChecked|id|Check if TreeView item is checked|boolean|
 |getAllChecked||Get all TreeView items checked|array object|
+|setAllChecked||Set all TreeView items checked|void|
+|setAllUnchecked||Set all TreeView items unchecked|void|
 |setItemStyle|id|Set TreeView item style|void|
-|getItemStyle||Get TreeView item style|string||
-||||
-||||
-||||
-||||
-||||
-
+|getItemStyle||Get TreeView item style|string|
+|setItemAttribute|id, atrributename, attribute, value|Set TreeView item attribute|void|
+|getItemAttribute|id, attributename|Get TreeView item attribute|string|
+|setDataAttribute|id, atrributename, attribute, value|Set TreeView data layer item attribute|void|
+|getDataAttribute|id, attributename|Get TreeView data layer item attribute|string|
+|setItemIcon|id, icon|Set TreeView item icon|void|
+|deleteItem|id|Delete TreeView item|void|
+|itemExists|id|Check if TreeView item exists||
+|getParentId|id|Get parent id of TreeView item|string|
+|getLeafs||Get all TreVieww leaf items|array object|
+|getParents||Get all TreeView items with childrens|array object|
+|getChildrens|id|Get TreeView item childrens|array object|
+|getParentLeafs||Get all TreeView parents item with no childrens|array object|
+|hideLeafs||Hide all TreeView leaf items|void|
+|isOpen|id|Check if TreeView item is open|boolean|
+|expandItem|id/DOMelement|Expand TreeView item|void|
+|collapseItem|id/DOMelement|Collapse TreeView item|void|
+|expandAll||Expand all TreeView items|void|
+|collapseAll||Collapse all TreeView items|void|
+|getDataElement|id, datalayer|Get TreeView item from data layer|object literal|
+|setItemPosition|elementobjectliteral, containerid, datalayer|Set TreeView item new position|void|
+|insertChild|parentid, id, text, icon|Insert TreeView new item|void|
+|insertChildInData|parentid, id, text, icon, datalayer|Insert TreeView new item in data layer|void|
+|getXHRData||Get TreeView loaded data|object literal|
+|getData||Get TreeView current data|object literal|
 
