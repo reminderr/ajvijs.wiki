@@ -12,7 +12,7 @@ Welcome to the AjviJS wiki!
     "start:dev": "webpack-dev-server"
   },
   "author": "John Wayne",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "ajvijs": "^1.0.0",
     "file-loader": "^6.1.0",
