@@ -55,9 +55,9 @@ export class list extends ajvi {
 
 Then we import and instantiate simplemvc.js like
 ```javascript
-import { simplemvc} from './simplemvc.js'
+import { list } from './simplemvc.js'
 
-let output = new simplemvc
+let output = new list
 
 output.At('root')
 ```
