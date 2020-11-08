@@ -46,7 +46,7 @@ deleteCheck(element, event) {
 	return confirm('Do ou really want delete this row?')
 }
 
-// register column rules [optional] if you need to cast data
+// register column rules [optional] if you need to cast data. The method name format is 'storeName'ColumnRules
 cowboysviewColumnRules(hub) {
 	hub(cowboysEditableRules)
 }
