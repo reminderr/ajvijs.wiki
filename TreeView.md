@@ -183,6 +183,7 @@ export class treeview extends ajvi {
 |itemOnClose|id, treestore|Triggers when TreeView item collapses|
 |itemOnDragStart|id, treestore|Triggers when TreeView item drag started|
 |itemOnDragEnd|id, parentid, treestore|Triggers when treeView item dropped|
+|itemOnChange|id, treestore|Triggers when TreeView item changes text when editable mode is true|
 |context|id, treestore|Triggers when TreeView item is right clicked|
 
 <b>TreeView methods</b>
