@@ -23,7 +23,7 @@ this.DataView({
 this.myview.view.At('tagname/id/DOMElement')
 ```
 
-with store method defined as property value with mandatory <b>passthrough</b> property set to true for above example.
+with store method defined as property value for above example.
 
 ```javascript
 cowboysview(store) {
