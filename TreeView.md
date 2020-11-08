@@ -1,7 +1,7 @@
-There are two ways how to implement AjviJS TreeView.
 Check the link bellow for live example of TreeView implemented in React
 https://codesandbox.io/s/ajvijs-react-treeview-vl0rf
 
+There are two ways how to implement AjviJS TreeView.
 The first way is programmatically like:
 
 ```javascript
