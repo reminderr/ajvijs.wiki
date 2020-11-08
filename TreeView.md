@@ -163,6 +163,8 @@ export class treeview extends ajvi {
 |itemOnClick|id, treestore|Triggers when TreeView item is clicked|
 |itemOnSelect|id, treestore|Triggers when TreeView item is selected|
 |itemOnCheck|id, state, childrens, treestore|Triggers when TreeView item is checked|
+|itemOnOpen|id, treestore|Triggers when TreeView item expands|
+|itemOnClose|id, treestore|Triggers when TreeView item collapses|
 |itemOnDragStart|id, treestore|Triggers when TreeView item drag started|
 |itemOnDragEnd|id, parentid, treestore|Triggers when treeView item dropped|
 |context|id, treestore|Triggers when TreeView item is right clicked|
