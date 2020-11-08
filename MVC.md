@@ -4,23 +4,23 @@ https://codesandbox.io/s/ajvijs-simple-mvc-example-xu5o2
 
 The example bellow is simplemvc.js control
 ```javascript
-import { ajvi } from "ajvijs/abstract.js";
+import { ajvi } from "ajvijs/abstract.js"
 // import some json data in format [{id:1,text:'a'},{id:2,text:'b'}] 
-import listdata from "./../mocks/listdata.json";
+import listdata from "./../mocks/listdata.json"
 
 export class list extends ajvi {
   constructor() {
-    super();
+    super()
     this.View(this.Tag("ul").Style({ "list-style-type": "none" }), {
       name: "mylist",
       store: "listData",
       then: "listItems"
-    });
-    return this.mylist;
+    })
+    return this.mylist
   }
 
   listData(store) {
-    store.fillData(listdata);
+    store.fillData(listdata)
   }
 
   listItems() {
@@ -34,7 +34,7 @@ export class list extends ajvi {
         })
         .SetEvent("click", this.onClick)
         .At(this.mylist)
-    );
+    )
   }
 
   onClick(scope, element, event) {
@@ -42,13 +42,13 @@ export class list extends ajvi {
       `${element.Id()} ${element.Html()}`,
       scope.mylist.Store(),
       event
-    );
+    )
     element
       .Style({
         color: "green",
         cursor: "default"
       })
-      .UnsetEvent("click");
+      .UnsetEvent("click")
   }
 }
 ```
