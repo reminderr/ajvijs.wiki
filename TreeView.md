@@ -80,7 +80,7 @@ export class treeview extends ajvi {
 ```
 
 and the second way is by defining view in template and save template as <b>treeview_tpl.html</b>. 
-The <b>autoload</b> attribute is mandatory for the bellow example.
+The <b>autoload</b> attribute is mandatory for the bellow example. Note attribute definitions without values as TreeView properties!
 
 ```html
 <div data-type="tree" 
