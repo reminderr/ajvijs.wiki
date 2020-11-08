@@ -1,5 +1,8 @@
-Check the link for live example of DataView implemented in React
+Check the link for live example of interactive DataView implemented in React
 https://codesandbox.io/s/ajvijs-react-dataview-gtgw9
+
+This example shows how to manipulate data by editing cells on dblclick, pagination, add or delete rows and save action.
+For save action check immediate console to see posted data.
 
 There are two ways how to implement AjviJS DataView.
 The first way is programmatically like:
