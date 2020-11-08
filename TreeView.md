@@ -140,6 +140,13 @@ export class treeview extends ajvi {
 
 }
 ```
-
+<b>TreeView properties</b>
+|Property name|Property type|Property description|
+|-------------|-------------|--------------------|
+|name|string|TreeView name identifier|
+|store|string|Model method name|
+|cross|boolean|Show cross icon to expand/collapse tree|
+|arrows|boolean|Show arrows icon to expand/collapse tree|
+|lines|boolean|Show tree lines|
 
 
