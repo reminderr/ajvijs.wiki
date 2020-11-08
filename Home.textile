@@ -14,7 +14,7 @@ Welcome to the AjviJS wiki!
   "author": "John Wayne",
   "license": "MIT",
   "dependencies": {
-    "ajvijs": "^1.0.0",
+    "ajvijs": "^0.0.15",
     "file-loader": "^6.1.0",
     "raw-loader": "^4.0.1",
     "webpack": "^4.44.1",
