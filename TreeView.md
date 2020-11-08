@@ -73,7 +73,7 @@ export class treeview extends ajvi {
         }
 
         itemOnSelect(id, store) {
-            // do something with serlected id or treeview store data
+            // do something with selected id or treeview store data
         }
 
 }
@@ -135,7 +135,7 @@ export class treeview extends ajvi {
         }
 
         itemOnSelect(id, store) {
-            // do something with serlected id or treeview store data
+            // do something with selected id or treeview store data
         }
 
 }
@@ -154,5 +154,16 @@ export class treeview extends ajvi {
 |editable|boolean|Make tree item editable on dblclick|
 |imgpath|string|Relative path to tree icons|
 |imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/bootstrap <span/fontawesome <i]]|
+
+<b>TreeView events</b>
+|Event name|Event parameters|Event description|
+|-------------|-------------|--------------------|
+|treeOnLoad|treestore|Triggers when the TreeView has loaded|
+|itemOnClick|id, treestore|Triggers when TreeView item is clicked|
+|itemOnSelect|id, treestore|Triggers when TreeView item is selected|
+|itemOnCheck|id, state, childrens, treestore|Triggers when TreeView item is checked|
+|itemOnDragStart|id, treestore|Triggers when TreeView item drag started|
+|itemOnDragEnd|id, parentid, treestore|Triggers when treeView item dropped|
+|context|id, treestore|Triggers when TreeView item is right clicked|
 
 
