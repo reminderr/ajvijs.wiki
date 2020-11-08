@@ -2,6 +2,7 @@ Bellow is the example on how to create a simple MVC controller class.
 For live example check the link bellow
 https://codesandbox.io/s/ajvijs-simple-mvc-example-xu5o2
 
+The example bellow is simplemvc.js control
 ```javascript
 import { ajvi } from "ajvijs/abstract.js";
 // import some json data in format [{id:1,text:'a'},{id:2,text:'b'}] 
@@ -51,3 +52,12 @@ export class list extends ajvi {
   }
 }
 ```
+
+Then we import and instantiate simplemvc.js like
+```javascript
+import { simplemvc} from './simplemvc.js'
+
+let output = new simplemvc
+
+output.At('root')
+˛˛˛`
