@@ -186,9 +186,9 @@ export class treeview extends ajvi {
 |setAllUnchecked||Set all TreeView items unchecked|void|
 |setItemStyle|id|Set TreeView item style|void|
 |getItemStyle||Get TreeView item style|string|
-|setItemAttribute|id, atrributename, attribute, value|Set TreeView item attribute|void|
+|setItemAttribute|id, atrributename, attributevalue|Set TreeView item attribute|void|
 |getItemAttribute|id, attributename|Get TreeView item attribute|string|
-|setDataAttribute|id, atrributename, attribute, value|Set TreeView data layer item attribute|void|
+|setDataAttribute|id, atrributename, attributevalue|Set TreeView data layer item attribute|void|
 |getDataAttribute|id, attributename|Get TreeView data layer item attribute|string|
 |setItemIcon|id, icon|Set TreeView item icon|void|
 |deleteItem|id|Delete TreeView item|void|
@@ -209,5 +209,5 @@ export class treeview extends ajvi {
 |insertChild|parentid, id, text, icon|Insert TreeView new item|void|
 |insertChildInData|parentid, id, text, icon, datalayer|Insert TreeView new item in data layer|void|
 |getXHRData||Get TreeView loaded data|object literal|
-|getData||Get TreeView current data|object literal|
+|getData||Get TreeView current data (modified data)|object literal|
 
