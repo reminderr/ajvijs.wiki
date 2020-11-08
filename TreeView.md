@@ -148,5 +148,11 @@ export class treeview extends ajvi {
 |cross|boolean|Show cross icon to expand/collapse tree|
 |arrows|boolean|Show arrows icon to expand/collapse tree|
 |lines|boolean|Show tree lines|
+|expanded|boolean|Show tree expanded/collapsed|
+|checkboxes|boolean|Show tree checkboxes|
+|draggable|boolean|Make tree item draggable|
+|editable|boolean|Make tree item editable on dblclick|
+|imgpath|string|Relative path to tree icons|
+|imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/bootstrap <span/fontawesome <i]]|
 
 
