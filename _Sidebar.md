@@ -1,6 +1,4 @@
-# Framework
-### [Installation](Installation)	 
-
+# Framework	 
 ### [API methods](Api-methods)	
 
 ### [Properties](Properties)	
