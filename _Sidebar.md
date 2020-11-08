@@ -1,25 +1,25 @@
 # Framework
 ### [Installation](Installation)	 
 
- [API methods](Api-methods)	
+### [API methods](Api-methods)	
 
- [Properties](Properties)	
+### [Properties](Properties)	
 
- [DOM events](DOM-events)
+### [DOM events](DOM-events)
 
- [Stores](Stores)
+### [Stores](Stores)
 
- [Templates](Templates)
+### [Templates](Templates)
 
 # Tutorials
  [MVC](MVC)
 
- [TreeView](TreeView)	
+### [TreeView](TreeView)	
 
- [DataView](DataView)	
+### [DataView](DataView)	
 
- [Complex layout](Complex-layout)
+### [Complex layout](Complex-layout)
 
- [Tab](Tab)
+### [Tab](Tab)
 
- [Accordion](Accordion)
+### [Accordion](Accordion)
