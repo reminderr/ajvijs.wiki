@@ -153,17 +153,38 @@ export class treeview extends ajvi {
 |draggable|boolean|Make tree item draggable|
 |editable|boolean|Make tree item editable on dblclick|
 |imgpath|string|Relative path to tree icons|
-|imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/bootstrap <span/fontawesome <i]]|
+|imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/<span/<i]]|
+
 
 <b>TreeView events</b>
 |Event name|Event parameters|Event description|
 |-------------|-------------|--------------------|
-|treeOnLoad|treestore|Triggers when the TreeView has loaded|
+|treeOnLoad|treestore|Triggers when TreeView has loaded|
 |itemOnClick|id, treestore|Triggers when TreeView item is clicked|
 |itemOnSelect|id, treestore|Triggers when TreeView item is selected|
 |itemOnCheck|id, state, childrens, treestore|Triggers when TreeView item is checked|
 |itemOnDragStart|id, treestore|Triggers when TreeView item drag started|
 |itemOnDragEnd|id, parentid, treestore|Triggers when treeView item dropped|
 |context|id, treestore|Triggers when TreeView item is right clicked|
+
+
+<b>TreeView methods</b>
+|Method name|Method parameters|Method description|Returns|
+|-------------|-------------|--------------------|
+|setItemText|id, text|Set TreeView item text|void|
+|getItemText|id|Get TreeView item text|string|
+|setItemSelected|id, trigger|Set TreeView selected item|void|
+|getSelectedId||Get TreeView selected item id|string|
+|removeSelection||Remove TreeView selections|void|
+|setItemChecked|id, state|Set TreeView item checked/unchecked|void|
+|isChecked|id|Check if TreeView item is checked|boolean|
+|getAllChecked||Get all TreeView items checked|array object|
+|setItemStyle|id|Set TreeView item style|void|
+|getItemStyle||Get TreeView item style|string||
+||||
+||||
+||||
+||||
+||||
 
 
