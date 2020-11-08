@@ -86,7 +86,14 @@ The <b>autoload</b> attribute is mandatory for the bellow example.
 <div data-type="tree" 
      store="mytree" 
      imgpath="assets/tree/" 
-     imgstatic="folderopen.png,folderclose.png" arrows lines autoload editable draggable expanded checkboxes></div>
+     imgstatic="folderopen.png,folderclose.png" 
+     arrows 
+     lines 
+     autoload 
+     editable 
+     draggable 
+     expanded 
+     checkboxes></div>
 ```
 
 and the store method name
