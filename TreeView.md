@@ -55,7 +55,8 @@ export class treeview extends ajvi {
                 itemOnSelect: this.itemOnSelect
                 // and so on with all events you need
            })
-			
+		
+           // use this.mytree.view to access TreeView DOM	
            this.mytree.view.At('tagname|id|DOMelement')	
            
         }
@@ -70,6 +71,7 @@ export class treeview extends ajvi {
 
         treeOnLoad(store) {
             // do something onload
+            console.log(this.mytree.getAllChecked())
         }
 
         itemOnSelect(id, store) {
@@ -128,10 +130,13 @@ export class treeview extends ajvi {
 	        response: 'json',
                 events: {
                     loadend: e => {
+                         // define this.mytree
+                         this.mytree = store.domhub.tree
                          // register event methods
-                         store.domhub.tree.treeOnLoad = this.treeOnLoad
-                         store.domhub.tree.itemOnSelect = this.itemOnSelect
+                         this.mytree.treeOnLoad = this.treeOnLoad
+                         this.mytree.itemOnSelect = this.itemOnSelect
                          // and so on with all events you need
+                         // use this.mytree.view to access TreeView DOM
                     }
                 }
             }
@@ -139,6 +144,7 @@ export class treeview extends ajvi {
 
         treeOnLoad(store) {
             // do something onload
+            console.log(this.mytree.getAllChecked())
         }
 
         itemOnSelect(id, store) {
