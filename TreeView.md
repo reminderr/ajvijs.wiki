@@ -203,7 +203,7 @@ export class treeview extends ajvi {
 |deleteItem|id|Delete TreeView item|void|
 |itemExists|id|Check if TreeView item exists||
 |getParentId|id|Get parent id of TreeView item|string|
-|getLeafs||Get all TreVieww leaf items|array object|
+|getLeafs||Get all TreView leaf items|array object|
 |getParents||Get all TreeView items with childrens|array object|
 |getChildrens|id|Get TreeView item childrens|array object|
 |getParentLeafs||Get all TreeView parents item with no childrens|array object|
