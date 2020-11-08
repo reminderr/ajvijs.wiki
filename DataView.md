@@ -108,7 +108,7 @@ export class dataview extends ajvi {
 ```
 
 and the second way is by defining view in template and save template as <b>dataview_tpl.html</b>. 
-The <b>autoload</b> attribute is mandatory for the bellow example. Note attribute definitions without values as TreeView properties!
+The <b>autoload</b> attribute is mandatory for the bellow example. Note attribute definitions without values as DataView properties!
 
 ```html
 <table class="table table-condensed table-striped" store="cowboysview" paginate="4" editable autoload linenumber>
