@@ -254,11 +254,28 @@ DOMElement.Store()
 				</tr>
 		</table><br><br>
 ```javascript
-DOMElement.Selector()
+DOMElement.Select()
 ```
 		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
 				<tr>
-					<th >Method description</th><td>Get current DOM object view scope</td>
+					<th >Method description</th><td>CSS selector</td>
+				</tr>
+				<tr>
+					<th>Parameter type</th><th >Description</th>
+				</tr>
+				<tr>
+					<td><i>string</i></td><td>DOM selector</td>
+				</tr>
+				<tr>
+					<th>Returned value</th><td>object</td>
+				</tr>
+		</table><br><br>
+```javascript
+DOMElement.SelectAll()
+```
+		<table cellspacing="0" cellpadding="0" class="table table-condensed table-striped">
+				<tr>
+					<th >Method description</th><td>CSS selector</td>
 				</tr>
 				<tr>
 					<th>Parameter type</th><th >Description</th>
