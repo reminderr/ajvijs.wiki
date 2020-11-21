@@ -56,7 +56,7 @@ cowboysviewColumnRules(hub) {
 ```
 The full code of first example:
 ```javascript
-import {ajvi} from 'ajvijs/abstract.js'
+import {ajvi} from 'ajvijsmvc/abstract.js'
 import cowboysEditableRules from './../mocks/cowboysrules.json'
 
 export class dataview extends ajvi { 
@@ -172,7 +172,7 @@ The full code of second example:
 
 
 ```javascript
-import {ajvi} from 'ajvijs/abstract.js'
+import {ajvi} from 'ajvijsmvc/abstract.js'
 import treeview_tplfrom './../tpl/dataview_tpl.html'
 
 export class dataview extends ajvi { 
