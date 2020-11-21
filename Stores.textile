@@ -25,7 +25,7 @@ The HTTP response from mocks/signup.json should be
 
 src/formstore.js
 ```javascript
-	import {elements} from 'ajvijs/abstract.js'
+	import {elements} from 'ajvijsmvc/abstract.js'
 	import cowboy_tpl from './../tpl/cowboy_tpl.html'
  
 	export class cowboy extends elements {
