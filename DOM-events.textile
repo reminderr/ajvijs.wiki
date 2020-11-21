@@ -78,7 +78,7 @@
 ```javascript
 // src/hellocmp.js
 // Required import for component class extension.
-import {ajvi} from 'ajvijs/abstract.js'
+import {ajvi} from 'ajvijsmvc/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
 import hellotpl from './../tpl/hellotpl.html'
 
