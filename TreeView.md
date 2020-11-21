@@ -34,7 +34,7 @@ mytreestore(store) {
 ```
 The full code of first example:
 ```javascript
-import {ajvi} from 'ajvijs/abstract.js'
+import {ajvi} from 'ajvijsmvc/abstract.js'
 
 export class treeview extends ajvi { 
 
@@ -116,7 +116,7 @@ The full code of second example:
 
 
 ```javascript
-import {ajvi} from 'ajvijs/abstract.js'
+import {ajvi} from 'ajvijsmvc/abstract.js'
 import treeview_tplfrom './../tpl/treeview_tpl.html'
 
 export class treeview extends ajvi { 
