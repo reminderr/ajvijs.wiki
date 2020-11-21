@@ -6,7 +6,7 @@
 		<div><br>src/cowboys.js</div>
 ```javascript
 // Required import for component class extension.
-import {elements} from 'ajvijs/abstract.js'
+import {elements} from 'ajvijsmvc/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
 import cowboys from './../tpl/cowboys.html'
 // Import component to render
@@ -61,7 +61,7 @@ export class cowboys extends elements {
 		<div><br>src/cowboylist.js</div>
 ```javascript
 // Required import for component class extension.
-import {elements} from 'ajvijs/abstract.js'
+import {elements} from 'ajvijsmvc/abstract.js'
 // Optional template import. Note there are no brackets when importing markup templates.
 import {cowboylist} from './../tpl/cowboylist.html'
 
