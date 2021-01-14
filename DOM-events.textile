@@ -114,7 +114,7 @@ export class hellocmp extends ajvi {
 	// ...
 
 	// Unset beforeclick event from element
-	element.unsetEvent('beforeclick')
+	element.UnsetEvent('beforeclick')
     }
 
 }
