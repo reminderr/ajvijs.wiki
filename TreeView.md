@@ -171,6 +171,9 @@ export class treeview extends ajvi {
 |editable|boolean|Make tree item editable on dblclick|
 |imgpath|string|Relative path to tree icons|
 |imgstatic|array object|Define tree icons ['folder_close', 'folder_open', 'icon/<span/<i]]|
+|subCheck|boolean|Check group sub items when group is checked|
+|hideLeafs|boolean|Hide leaf items|
+|leafCheckboxes|boolean|Hide leaf checkboxes|
 
 <b>TreeView events</b>
 |Event name|Event parameters|Event description|
