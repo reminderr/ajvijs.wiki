@@ -28,7 +28,7 @@ src/formstore.js
 	import {ajvi} from 'ajvijsmvc/abstract.js'
 	import cowboy_tpl from './../tpl/cowboy_tpl.html'
  
-	export class cowboy extends ajvi{
+	export class cowboy extends ajvi {
  
 		constructor() {
 			super({
