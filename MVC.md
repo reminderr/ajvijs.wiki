@@ -16,7 +16,7 @@ export class list extends ajvi {
       store: "listData",
       then: "listItems"
     })
-    return this.mylist
+    this.mylist.view.At('root')
   }
 
   listData(store) {
@@ -57,5 +57,5 @@ Then we import and instantiate simplemvc.js like
 ```javascript
 import { list } from './simplemvc.js'
 
-new list().At('root')
+new list
 ```
