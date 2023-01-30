@@ -57,7 +57,5 @@ Then we import and instantiate simplemvc.js like
 ```javascript
 import { list } from './simplemvc.js'
 
-let output = new list
-
-output.At('root')
+new list().At('root')
 ```
