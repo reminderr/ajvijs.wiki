@@ -105,4 +105,10 @@ export class cowboylist extends ajvi {
  	}
 
 }
+
+To run this code snippet just call and instantiate cowboys.js like:
+
+import { cowboys } from './cowboys.js'
+
+new cowboys().init()
 ```
