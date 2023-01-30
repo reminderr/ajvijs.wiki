@@ -155,6 +155,10 @@ export class treeview extends ajvi {
         }
 
 }
+
+import { treeview } from './treeview.js'
+
+new treeview().init()
 ```
 <br><br>
 <b>TreeView properties</b>
