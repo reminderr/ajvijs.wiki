@@ -18,7 +18,7 @@ export class cowboys extends ajvi {
 	constructor() {
 		// Call super constructor and register template for the component.
 		super({
-			template: cowboylist
+			template: cowboys
 		})	
 	}
 
