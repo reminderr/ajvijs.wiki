@@ -117,7 +117,7 @@ The full code of second example:
 
 ```javascript
 import {ajvi} from 'ajvijsmvc/abstract.js'
-import treeview_tplfrom './../tpl/treeview_tpl.html'
+import treeview_tpl from './../tpl/treeview_tpl.html'
 
 export class treeview extends ajvi { 
 
