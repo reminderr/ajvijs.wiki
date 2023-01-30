@@ -173,7 +173,7 @@ The full code of second example:
 
 ```javascript
 import {ajvi} from 'ajvijsmvc/abstract.js'
-import treeview_tplfrom './../tpl/dataview_tpl.html'
+import dataview_tpl from './../tpl/dataview_tpl.html'
 
 export class dataview extends ajvi { 
 
