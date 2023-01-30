@@ -214,7 +214,7 @@ Then we import and instantiate dataview .js like
 
 import { dataview } from './dataview .js'
 
-new dataview ().init()
+new dataview().init()
 ```
 ```
 Example of DataView rules for data casting.
