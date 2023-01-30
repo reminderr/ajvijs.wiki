@@ -211,7 +211,7 @@ export class dataview extends ajvi {
 }
 
 Then we import and instantiate dataview .js like
-```javascript
+
 import { dataview } from './dataview .js'
 
 new dataview ().init()
