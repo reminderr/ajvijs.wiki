@@ -128,7 +128,7 @@ export class hellocmp extends ajvi {
     myElement.setEvent('mousedown', this.myMethod)
 
     // no need to bind scope like this.setEvent(myElement, 'mousedown', this.myMethod.bind(this))
-    // scope parameter is the current class sco 
+    // scope parameter is the current class scope 
     //...
 
     myMethod(scope, element, event[, data])	
