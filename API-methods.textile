@@ -506,7 +506,7 @@ component_scope.getTag(tag, element)
 					<th >Parameter name</th><th >Parameter type</th><th >Description</th>
 				</tr>
 				<tr>
-					<td>tag</td><td><i>string</i></td><td>Tag name to sreach</td>
+					<td>tag</td><td><i>string</i></td><td>Tag name to search</td>
 				</tr>
 				<tr>
 					<td>element</td><td><i>[object]</i></td><td>Optional DOM element as search container</td>
