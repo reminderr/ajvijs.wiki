@@ -123,7 +123,7 @@ or inside a class method immediate after view programmatically declaration.
 	}
 ```
 
-Targeting stores in cross control enviorment
+Targeting stores in cross control environment
 
 In the scheme above we see that cowboys view has imported various components.
 Now for example we want to update cowboys store and rifle store on form save action, so we define the target store like this:
